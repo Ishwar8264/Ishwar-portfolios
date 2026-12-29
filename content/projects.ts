@@ -189,4 +189,100 @@ export const featuredProjects: ProjectData[] = [
       ],
     },
   },
+  {
+    slug: "nikharta-roop",
+    tier: "flagship",
+    title: "Nikharta Roop",
+    subtitle:
+      "Full-Stack Salon Booking, Beauty E-Commerce, Admin Studio CMS & Payment Platform",
+    role: "Software Engineer",
+    period: "2026 — Present",
+    company: "End-to-End Product, Backend & DB Architecture",
+    description:
+      "Solo-designed and engineered the entire full-stack platform from scratch — product UI/UX, relational database schema, backend APIs, Better Auth security, online payment checkout, live specialist slot booking, pan-India retail shop, and Admin Studio CMS.",
+    metrics: [
+      { value: "End-to-End", label: "Product, API & DB Design" },
+      { value: "Better Auth", label: "RBAC & Device Sessions" },
+      { value: "Payments", label: "UPI, Cards & Retail Orders" },
+    ],
+    highlights: [
+      "Designed the product UI/UX, relational database schema, and backend APIs powering live time-slot salon bookings and pan-India beauty e-commerce.",
+      "Implemented Better Auth with role-based access control (Admin & Verified roles), active device/session tracking, and password security.",
+      "Engineered the payment & checkout system supporting UPI, Cards, NetBanking, and Pay-at-Salon alongside Shopping Bag and Order workflows.",
+      "Built the Light/Dark/System storefront, vertical Reels & Cloudinary gallery, and Admin Studio CMS with ⌘K quick jump and SEO blog publishing.",
+    ],
+    stack: [
+      "Next.js",
+      "React.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Better Auth",
+      "Database & APIs",
+      "Payment System",
+      "Cloudinary",
+      "shadcn/ui",
+    ],
+    liveUrl: "https://nikhartaroop.com/",
+    imageSrc: "/images/projects/nikharta-roop/01-storefront-booking-hero.webp",
+    imageAlt:
+      "Nikharta Roop luxury salon booking and beauty e-commerce storefront hero",
+    gallery: [
+      {
+        src: "/images/projects/nikharta-roop/01-storefront-booking-hero.webp",
+        alt: "Nikharta Roop storefront hero with live salon time-slot booking and retail shop",
+        label: "Booking Hero",
+        title: "Editorial Storefront, Live Time-Slots & Retail Entry",
+        caption:
+          "Custom-designed landing experience ('Elevated salon rituals, crafted for your calm') with 3-step live specialist slot booking, retail shop entry, and portfolio highlights.",
+      },
+      {
+        src: "/images/projects/nikharta-roop/02-reels-videos-dark-theme.webp",
+        alt: "Nikharta Roop dark theme vertical bridal reels and user account menu",
+        label: "Reels & Theme",
+        title: "Vertical Salon Reels, Category Filters & Light/Dark/System Menu",
+        caption:
+          "Dark-mode bridal & transformation reels experience with category filters and authenticated user drawer featuring Admin Console access and Light/Dark/System appearance controls.",
+      },
+      {
+        src: "/images/projects/nikharta-roop/03-admin-studio-blog-cms.webp",
+        alt: "Nikharta Roop Admin Studio CMS with Command-K quick jump and SEO blog publishing",
+        label: "Admin CMS",
+        title: "Admin Studio CMS, ⌘K Quick Jump & SEO Blog Publisher",
+        caption:
+          "Custom back-office Admin Studio with ⌘K quick jump, category/status filters, one-click Live Publish toggles, featured badges, and guides linked to bookable services.",
+      },
+      {
+        src: "/images/projects/nikharta-roop/04-better-auth-account-security.webp",
+        alt: "Nikharta Roop Better Auth account dashboard with RBAC badges and device management",
+        label: "Better Auth",
+        title: "Better Auth Account Hub, RBAC Badges & Device Sessions",
+        caption:
+          "Authenticated customer & Admin workspace tracking Bookings, Orders, Reviews, Shopping Bag, private account details, active Devices & Sign-in sessions, and password settings.",
+      },
+      {
+        src: "/images/projects/nikharta-roop/05-transformation-gallery.webp",
+        alt: "Nikharta Roop filterable salon work and bridal transformation gallery",
+        label: "Work Gallery",
+        title: "Filterable Bridal & Salon Transformation Media Gallery",
+        caption:
+          "Cloudinary-backed portfolio gallery with keyword search, Salon Work / Before & After taxonomy filters, sorting controls, and fullscreen lightbox previews.",
+      },
+    ],
+    status: "Live Production",
+    caseStudy: {
+      overview:
+        "Nikharta Roop unifies live specialist salon appointment booking, pan-India beauty product e-commerce, vertical video reels, and a custom back-office Admin Studio CMS into one production platform.",
+      challenge:
+        "Architecting a cohesive full-stack system solo — spanning customer storefront UX, real-time appointment slot availability, multi-method Indian payments, secure multi-device authentication, and self-serve admin publishing.",
+      architecture: [
+        "End-to-end relational database schema and typed backend API layer supporting bookings, retail inventory, orders, reviews, and editorial blog content.",
+        "Better Auth integration providing multi-device session visibility, password management, and strict Admin Studio RBAC guards.",
+        "Payment checkout pipeline supporting UPI, Cards, NetBanking, and Pay-at-Salon, paired with Cloudinary media delivery and Schema.org BeautySalon JSON-LD.",
+      ],
+      impact: [
+        "100% solo-architected and shipped across product design, frontend, backend APIs, database schema, auth, and payments.",
+        "Live in production serving online salon appointment bookings, beauty retail orders, and SEO editorial publishing.",
+      ],
+    },
+  },
 ];

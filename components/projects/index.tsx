@@ -95,7 +95,7 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
                   <BorderBeam
                     size={150}
                     duration={11}
-                    initialOffset={(index * 50) % 100}
+                    initialOffset={(index * 33) % 100}
                     borderWidth={1.4}
                     borderRadius={24}
                     colorFrom="#38bdf8"

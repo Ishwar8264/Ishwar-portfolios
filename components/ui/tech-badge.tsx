@@ -2,6 +2,8 @@ import Image from "next/image";
 import type React from "react";
 
 import {
+  CreditCardIcon,
+  DatabaseIcon,
   ExternalLinkSquareDuoStrokeIcon,
   GlobeIcon,
   LayerThreeContrastIcon,
@@ -200,6 +202,37 @@ function MapboxSvg() {
   );
 }
 
+function BetterAuthSvg() {
+  return (
+    <svg
+      viewBox="0 0 128 128"
+      className="size-3.5 shrink-0 rounded-[3px] ring-1 ring-white/20"
+      aria-hidden="true"
+    >
+      <rect width="128" height="128" rx="24" fill="#09090B" />
+      <path
+        fill="#FFFFFF"
+        d="M28 32h40v24H52v16h48v24H28V32zm48 0h24v24H76V32z"
+      />
+    </svg>
+  );
+}
+
+function CloudinarySvg() {
+  return (
+    <svg viewBox="0 0 128 128" className="size-3.5 shrink-0" aria-hidden="true">
+      <path
+        fill="#3448C5"
+        d="M98.9 53.6C95.4 36.7 80.5 24 62.6 24c-16.4 0-30.3 10.7-35.2 25.5C14.1 52.1 4 63.8 4 77.9 4 94 17 107 33.1 107h63.3C111.6 107 124 94.6 124 79.4c0-13.5-9.7-24.7-25.1-25.8z"
+      />
+      <path
+        fill="#FFFFFF"
+        d="M52 72v20h-9V72h-8l12.5-15L60 72h-8zm27 6v14h-8V78h-7l11-13 11 13h-7z"
+      />
+    </svg>
+  );
+}
+
 const TECH_REGISTRY: Record<string, TechMeta> = {
   "next.js": {
     label: "Next.js",
@@ -308,6 +341,30 @@ const TECH_REGISTRY: Record<string, TechMeta> = {
     label: "Mapbox GL",
     href: "https://www.mapbox.com/mapbox-gljs",
     renderIcon: () => <MapboxSvg />,
+  },
+  "better auth": {
+    label: "Better Auth",
+    href: "https://www.better-auth.com",
+    renderIcon: () => <BetterAuthSvg />,
+  },
+  cloudinary: {
+    label: "Cloudinary",
+    href: "https://cloudinary.com",
+    renderIcon: () => <CloudinarySvg />,
+  },
+  "database & apis": {
+    label: "Database & APIs",
+    href: "https://www.postgresql.org/docs/",
+    renderIcon: () => (
+      <DatabaseIcon className="size-3.5 shrink-0 text-cyan-500 dark:text-cyan-400" />
+    ),
+  },
+  "payment system": {
+    label: "Payment System",
+    href: "https://developer.mozilla.org/en-US/docs/Web/API/Payment_Request_API",
+    renderIcon: () => (
+      <CreditCardIcon className="size-3.5 shrink-0 text-emerald-500 dark:text-emerald-400" />
+    ),
   },
   "rest apis": {
     label: "REST APIs",

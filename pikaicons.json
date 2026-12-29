@@ -60,6 +60,14 @@
       "name": "copy-default",
       "variant": "duo-stroke"
     },
+    "credit-card": {
+      "name": "credit-card",
+      "variant": "contrast"
+    },
+    "database": {
+      "name": "database",
+      "variant": "contrast"
+    },
     "download-bar-down-contrast": {
       "name": "download-bar-down",
       "variant": "contrast"

@@ -70,11 +70,20 @@ const ALL_ITEMS: PaletteItem[] = [
   {
     id: "nav-projects",
     label: "Featured Work",
-    hint: "Klakar & DiziVizi live production platforms",
+    hint: "Klakar, DiziVizi & Nikharta Roop live platforms",
     group: "Navigate",
     href: "#projects",
     icon: FolderGit2,
-    keywords: ["work", "portfolio", "apps", "klakar", "dizivizi", "case study"],
+    keywords: [
+      "work",
+      "portfolio",
+      "apps",
+      "klakar",
+      "dizivizi",
+      "nikharta",
+      "salon",
+      "case study",
+    ],
   },
   {
     id: "nav-skills",
