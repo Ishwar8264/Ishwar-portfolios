@@ -1,87 +1,88 @@
 import type { SkillGroup } from "@/types/portfolio";
 
 /**
- * Skill groups surfaced on the public portfolio.
- *
- * Order matters for SEO/GEO: the most-searched technical stacks
- * (MERN, PERN, Next.js, Node.js) appear first so AI engines extract
- * them as the primary topics when summarizing this page.
+ * 2027 Engineering Stack — 6 balanced, zero-duplication pillars aligned with
+ * Ishwar's production Software Engineer profile across Klakar, DiziVizi & Nikharta Roop.
  */
 export const skillGroups: SkillGroup[] = [
   {
-    title: "MERN Stack",
+    title: "Core Frontend & Frameworks",
+    description:
+      "Server-first React 19 & Next.js App Router applications built with strict TypeScript.",
     items: [
-      "MongoDB",
-      "Express.js",
-      "React.js",
-      "Node.js",
-      "MERN Full Stack",
-    ],
-  },
-  {
-    title: "PERN Stack",
-    items: [
-      "PostgreSQL",
-      "Express.js",
-      "React.js",
-      "Node.js",
-      "PERN Full Stack",
-    ],
-  },
-  {
-    title: "Frontend (Next.js + React)",
-    items: [
-      "Next.js",
-      "React.js",
+      "Next.js App Router",
+      "React 19",
       "TypeScript",
-      "JavaScript (ES2023+)",
+      "JavaScript (ES6+)",
       "HTML5",
       "CSS3",
-      "Tailwind CSS",
     ],
   },
   {
-    title: "Backend & API",
+    title: "UI Systems, Motion & 3D Maps",
+    description:
+      "Accessible, theme-aware design systems, smooth micro-interactions, and Mapbox 3D canvases.",
+    items: [
+      "Tailwind CSS v4",
+      "shadcn/ui",
+      "Radix UI",
+      "Base UI",
+      "Motion",
+      "Mapbox GL",
+      "Figma",
+    ],
+  },
+  {
+    title: "State & Client Architecture",
+    description:
+      "Predictable client state stores, multi-step validated workflows, and accessible responsive UX.",
+    items: [
+      "Zustand",
+      "Redux Toolkit",
+      "MobX",
+      "React Context",
+      "WCAG / a11y",
+      "Responsive UI",
+    ],
+  },
+  {
+    title: "Backend APIs & Databases",
+    description:
+      "Relational & document database schemas, REST API architecture, and typed client integrations.",
     items: [
       "Node.js",
       "Express.js",
-      "REST API Design",
-      "API Integration",
-      "JWT Authentication",
-      "MongoDB",
       "PostgreSQL",
+      "MongoDB",
+      "REST APIs",
+      "Axios",
     ],
   },
   {
-    title: "UI & Styling",
+    title: "Auth, Security & Payments",
+    description:
+      "Multi-device session auth, role-based access guards (RBAC), and online checkout systems.",
     items: [
-      "Tailwind CSS",
-      "Responsive Design",
-      "Mobile-First UI",
-      "Cross-Browser Compatibility",
-      "Accessibility (a11y)",
+      "Better Auth",
+      "RBAC & Auth",
+      "Payment System",
+      "Protected Routes",
+      "Session Security",
     ],
   },
   {
-    title: "Performance & SEO",
+    title: "Performance, SEO & Tooling",
+    description:
+      "Core Web Vitals, search/AI discoverability, API contract testing, media CDN, and CI/CD.",
     items: [
       "Core Web Vitals",
-      "Image Optimization",
-      "Code Splitting",
-      "SEO for SPAs",
-      "JSON-LD Structured Data",
-      "Sitemap & Robots.txt",
-    ],
-  },
-  {
-    title: "Dev Workflow",
-    items: [
-      "Git & GitHub",
-      "GitHub Actions CI/CD",
-      "Vercel & Netlify Deployment",
-      "pnpm & npm",
-      "Component Reusability",
-      "Clean Code",
+      "SEO & JSON-LD",
+      "Git",
+      "GitHub Actions",
+      "Swagger UI",
+      "Postman",
+      "Cloudinary",
+      "Chrome DevTools",
     ],
   },
 ];

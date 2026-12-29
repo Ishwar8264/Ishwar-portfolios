@@ -1,0 +1,196 @@
+{
+  "framework": "react-tsx",
+  "dir": "components/icons/pika",
+  "importAlias": "@/components/icons/pika",
+  "variant": "contrast",
+  "icons": {
+    "arrow-down-stroke": {
+      "name": "arrow-down",
+      "variant": "stroke"
+    },
+    "arrow-right-contrast": {
+      "name": "arrow-right",
+      "variant": "contrast"
+    },
+    "arrow-right-stroke": {
+      "name": "arrow-right",
+      "variant": "stroke"
+    },
+    "arrow-up-stroke": {
+      "name": "arrow-up",
+      "variant": "stroke"
+    },
+    "award-medal-contrast": {
+      "name": "award-medal",
+      "variant": "contrast"
+    },
+    "briefcase-job-contrast": {
+      "name": "briefcase-job",
+      "variant": "contrast"
+    },
+    "burger-menu-three-duo-stroke": {
+      "name": "burger-menu-three",
+      "variant": "duo-stroke"
+    },
+    "calendar-check-duo-stroke": {
+      "name": "calendar-check",
+      "variant": "duo-stroke"
+    },
+    "calendar-default-duo-stroke": {
+      "name": "calendar-default",
+      "variant": "duo-stroke"
+    },
+    "chat-default": {
+      "name": "chat-default",
+      "variant": "contrast"
+    },
+    "check-tick-circle-contrast": {
+      "name": "check-tick-circle",
+      "variant": "contrast"
+    },
+    "check-tick-circle-solid": {
+      "name": "check-tick-circle",
+      "variant": "solid"
+    },
+    "chevron-left-stroke": {
+      "name": "chevron-left",
+      "variant": "stroke"
+    },
+    "chevron-right-stroke": {
+      "name": "chevron-right",
+      "variant": "stroke"
+    },
+    "code-duo-stroke": {
+      "name": "code",
+      "variant": "duo-stroke"
+    },
+    "copy-copied-contrast": {
+      "name": "copy-copied",
+      "variant": "contrast"
+    },
+    "copy-default-contrast": {
+      "name": "copy-default",
+      "variant": "contrast"
+    },
+    "copy-default-duo-stroke": {
+      "name": "copy-default",
+      "variant": "duo-stroke"
+    },
+    "credit-card": {
+      "name": "credit-card",
+      "variant": "contrast"
+    },
+    "database": {
+      "name": "database",
+      "variant": "contrast"
+    },
+    "download-bar-down-contrast": {
+      "name": "download-bar-down",
+      "variant": "contrast"
+    },
+    "download-bar-down-duo-stroke": {
+      "name": "download-bar-down",
+      "variant": "duo-stroke"
+    },
+    "envelope-default": {
+      "name": "envelope-default",
+      "variant": "contrast"
+    },
+    "external-link-square-duo-stroke": {
+      "name": "external-link-square",
+      "variant": "duo-stroke"
+    },
+    "github-contrast": {
+      "name": "github",
+      "variant": "contrast"
+    },
+    "github-solid": {
+      "name": "github",
+      "variant": "solid"
+    },
+    "globe": {
+      "name": "globe",
+      "variant": "contrast"
+    },
+    "home-default": {
+      "name": "home-default",
+      "variant": "contrast"
+    },
+    "layer-three-contrast": {
+      "name": "layer-three",
+      "variant": "contrast"
+    },
+    "lightning-thunder-electric-on-contrast": {
+      "name": "lightning-thunder-electric-on",
+      "variant": "contrast"
+    },
+    "linkedin-contrast": {
+      "name": "linkedin",
+      "variant": "contrast"
+    },
+    "linkedin-solid": {
+      "name": "linkedin",
+      "variant": "solid"
+    },
+    "map": {
+      "name": "map",
+      "variant": "contrast"
+    },
+    "map-pin-contrast": {
+      "name": "map-pin",
+      "variant": "contrast"
+    },
+    "moon": {
+      "name": "moon",
+      "variant": "contrast"
+    },
+    "multiple-cross-cancel-default-stroke": {
+      "name": "multiple-cross-cancel-default",
+      "variant": "stroke"
+    },
+    "phone": {
+      "name": "phone",
+      "variant": "contrast"
+    },
+    "photo-image-default": {
+      "name": "photo-image-default",
+      "variant": "contrast"
+    },
+    "rocket-ship-contrast": {
+      "name": "rocket-ship",
+      "variant": "contrast"
+    },
+    "rocket-ship-duo-solid": {
+      "name": "rocket-ship",
+      "variant": "duo-solid"
+    },
+    "search-default": {
+      "name": "search-default",
+      "variant": "contrast"
+    },
+    "shield": {
+      "name": "shield",
+      "variant": "contrast"
+    },
+    "sparkle-ai-01-contrast": {
+      "name": "sparkle-ai-01",
+      "variant": "contrast"
+    },
+    "sparkle-ai-01-solid": {
+      "name": "sparkle-ai-01",
+      "variant": "solid"
+    },
+    "star": {
+      "name": "star",
+      "variant": "contrast"
+    },
+    "sun": {
+      "name": "sun",
+      "variant": "contrast"
+    },
+    "user-default": {
+      "name": "user-default",
+      "variant": "contrast"
+    }
+  }
+}

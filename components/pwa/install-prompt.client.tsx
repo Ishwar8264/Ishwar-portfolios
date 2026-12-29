@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { ArrowDownToLine, Share2, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,7 @@ const VISIT_COUNT_KEY = "portfolio-pwa-visit-count";
 const SESSION_VISIT_KEY = "portfolio-pwa-session-visit";
 const DISMISSED_UNTIL_KEY = "portfolio-pwa-dismissed-until";
 const DISMISS_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
+const PWA_STORE_EVENT = "portfolio-pwa-store-change";
 
 interface BeforeInstallPromptEvent extends Event {
   platforms: string[];
@@ -46,32 +47,81 @@ function readStoredNumber(key: string) {
   return Number.isFinite(parsed) ? parsed : 0;
 }
 
+type PwaClientSnapshot = {
+  ready: boolean;
+  visitCount: number;
+  dismissed: boolean;
+  standalone: boolean;
+  iosBrowser: boolean;
+};
+
+const SERVER_SNAPSHOT: PwaClientSnapshot = {
+  ready: false,
+  visitCount: 0,
+  dismissed: true,
+  standalone: false,
+  iosBrowser: false,
+};
+
+let cachedSnapshotKey = "";
+let cachedSnapshot: PwaClientSnapshot = SERVER_SNAPSHOT;
+
+function getClientSnapshot(): PwaClientSnapshot {
+  const visitCount = readStoredNumber(VISIT_COUNT_KEY);
+  const dismissed = readStoredNumber(DISMISSED_UNTIL_KEY) > Date.now();
+  const standalone = isStandaloneMode();
+  const ios = isIosBrowser();
+  const key = `${visitCount}:${dismissed}:${standalone}:${ios}`;
+
+  if (key !== cachedSnapshotKey) {
+    cachedSnapshotKey = key;
+    cachedSnapshot = {
+      ready: true,
+      visitCount,
+      dismissed,
+      standalone,
+      iosBrowser: ios,
+    };
+  }
+
+  return cachedSnapshot;
+}
+
+function subscribePwaStore(onStoreChange: () => void) {
+  const displayModeQuery = window.matchMedia("(display-mode: standalone)");
+
+  window.addEventListener(PWA_STORE_EVENT, onStoreChange);
+  window.addEventListener("storage", onStoreChange);
+  displayModeQuery.addEventListener("change", onStoreChange);
+
+  return () => {
+    window.removeEventListener(PWA_STORE_EVENT, onStoreChange);
+    window.removeEventListener("storage", onStoreChange);
+    displayModeQuery.removeEventListener("change", onStoreChange);
+  };
+}
+
+function emitPwaStoreChange() {
+  window.dispatchEvent(new Event(PWA_STORE_EVENT));
+}
+
 export default function InstallPrompt() {
-  const [visitCount, setVisitCount] = useState(0);
-  const [dismissed, setDismissed] = useState(true);
-  const [installed, setInstalled] = useState(false);
-  const [iosBrowser, setIosBrowser] = useState(false);
-  const [ready, setReady] = useState(false);
+  const snapshot = useSyncExternalStore(
+    subscribePwaStore,
+    getClientSnapshot,
+    () => SERVER_SNAPSHOT,
+  );
+  const [installedOverride, setInstalledOverride] = useState(false);
   const [installEvent, setInstallEvent] =
     useState<BeforeInstallPromptEvent | null>(null);
 
   useEffect(() => {
-    const standalone = isStandaloneMode();
-    const dismissedUntil = readStoredNumber(DISMISSED_UNTIL_KEY);
-
-    setInstalled(standalone);
-    setIosBrowser(isIosBrowser());
-    setDismissed(dismissedUntil > Date.now());
-
-    let nextVisitCount = readStoredNumber(VISIT_COUNT_KEY);
     if (!window.sessionStorage.getItem(SESSION_VISIT_KEY)) {
-      nextVisitCount += 1;
+      const nextVisitCount = readStoredNumber(VISIT_COUNT_KEY) + 1;
       window.localStorage.setItem(VISIT_COUNT_KEY, String(nextVisitCount));
       window.sessionStorage.setItem(SESSION_VISIT_KEY, "true");
+      emitPwaStoreChange();
     }
-
-    setVisitCount(nextVisitCount);
-    setReady(true);
 
     const handleBeforeInstallPrompt = (event: Event) => {
       const deferredPrompt = event as BeforeInstallPromptEvent;
@@ -80,20 +130,10 @@ export default function InstallPrompt() {
     };
 
     const handleAppInstalled = () => {
-      setInstalled(true);
+      setInstalledOverride(true);
       setInstallEvent(null);
       window.localStorage.removeItem(DISMISSED_UNTIL_KEY);
-    };
-
-    const displayModeQuery = window.matchMedia("(display-mode: standalone)");
-    const handleDisplayModeChange = (event: MediaQueryListEvent) => {
-      if (!event.matches) {
-        return;
-      }
-
-      setInstalled(true);
-      setInstallEvent(null);
-      window.localStorage.removeItem(DISMISSED_UNTIL_KEY);
+      emitPwaStoreChange();
     };
 
     window.addEventListener(
@@ -102,31 +142,19 @@ export default function InstallPrompt() {
     );
     window.addEventListener("appinstalled", handleAppInstalled);
 
-    if (displayModeQuery.addEventListener) {
-      displayModeQuery.addEventListener("change", handleDisplayModeChange);
-    } else {
-      displayModeQuery.addListener(handleDisplayModeChange);
-    }
-
     return () => {
       window.removeEventListener(
         "beforeinstallprompt",
         handleBeforeInstallPrompt as EventListener,
       );
       window.removeEventListener("appinstalled", handleAppInstalled);
-
-      if (displayModeQuery.removeEventListener) {
-        displayModeQuery.removeEventListener("change", handleDisplayModeChange);
-      } else {
-        displayModeQuery.removeListener(handleDisplayModeChange);
-      }
     };
   }, []);
 
   const dismissPrompt = () => {
     const dismissedUntil = Date.now() + DISMISS_WINDOW_MS;
     window.localStorage.setItem(DISMISSED_UNTIL_KEY, String(dismissedUntil));
-    setDismissed(true);
+    emitPwaStoreChange();
   };
 
   const handleInstall = async () => {
@@ -139,9 +167,9 @@ export default function InstallPrompt() {
       const choice = await installEvent.userChoice;
 
       if (choice.outcome === "accepted") {
-        setInstalled(true);
-        setDismissed(false);
+        setInstalledOverride(true);
         window.localStorage.removeItem(DISMISSED_UNTIL_KEY);
+        emitPwaStoreChange();
       } else {
         dismissPrompt();
       }
@@ -152,12 +180,13 @@ export default function InstallPrompt() {
     }
   };
 
+  const installed = snapshot.standalone || installedOverride;
   const shouldShowPrompt =
-    ready &&
-    !dismissed &&
+    snapshot.ready &&
+    !snapshot.dismissed &&
     !installed &&
-    visitCount >= MIN_VISITS_BEFORE_PROMPT &&
-    (Boolean(installEvent) || iosBrowser);
+    snapshot.visitCount >= MIN_VISITS_BEFORE_PROMPT &&
+    (Boolean(installEvent) || snapshot.iosBrowser);
 
   if (!shouldShowPrompt) {
     return null;
@@ -186,7 +215,7 @@ export default function InstallPrompt() {
           </Button>
         </div>
 
-        {iosBrowser && !installEvent ? (
+        {snapshot.iosBrowser && !installEvent ? (
           <div className="mt-3 flex items-start gap-3 rounded-2xl border border-border/70 bg-muted/60 px-3 py-2.5 text-sm text-muted-foreground">
             <Share2 className="mt-0.5 size-4 shrink-0 text-foreground" />
             <p>

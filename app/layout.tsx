@@ -40,6 +40,9 @@ export const metadata: Metadata = {
   referrer: "origin-when-cross-origin",
   alternates: {
     canonical: absoluteUrl("/"),
+    types: {
+      "text/plain": absoluteUrl("/llms.txt"),
+    },
   },
   openGraph: {
     type: "profile",
@@ -51,15 +54,6 @@ export const metadata: Metadata = {
     firstName: "Ishwar",
     lastName: "Sahani",
     username: "Ishwar8264",
-    gender: "male",
-    images: [
-      {
-        url: absoluteUrl(siteConfig.profileImage.path),
-        width: siteConfig.profileImage.width,
-        height: siteConfig.profileImage.height,
-        alt: siteConfig.profileImage.alt,
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
@@ -67,14 +61,6 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     creator: "@Ishwar8264",
     site: "@Ishwar8264",
-    images: [
-      {
-        url: absoluteUrl(siteConfig.profileImage.path),
-        width: siteConfig.profileImage.width,
-        height: siteConfig.profileImage.height,
-        alt: siteConfig.profileImage.alt,
-      },
-    ],
   },
   robots: {
     index: true,
@@ -89,7 +75,8 @@ export const metadata: Metadata = {
     },
   },
   category: "technology",
-  classification: "Frontend Development, Web Development, Software Engineering",
+  classification:
+    "Software Engineering, Full-Stack Web Architecture, Next.js & TypeScript",
   manifest: "/manifest.webmanifest",
   formatDetection: {
     address: false,
@@ -146,7 +133,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-IN" data-theme="light" suppressHydrationWarning>
+    <html
+      lang="en-IN"
+      data-theme="light"
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable}`}
+    >
       <head>
         <ThemeScript />
         <noscript>
@@ -155,7 +147,8 @@ export default function RootLayout({
         </noscript>
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        suppressHydrationWarning
+        className="font-sans antialiased"
       >
         <a
           href="#main-content"

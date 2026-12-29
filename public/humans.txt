@@ -1,25 +1,22 @@
 /* TEAM */
 
-Founder: Ishwar Sahani
+Engineer: Ishwar Sahani
 Also known as: Ishwar Kumar
-Role: Frontend Developer
+Role: Software Engineer
 Location: Gurugram, Haryana, India
 Timezone: IST (UTC+05:30)
 Contact: ishwar.sahani119@gmail.com
 LinkedIn: https://www.linkedin.com/in/ishwarsahani/
 GitHub: https://github.com/Ishwar8264
 
-/* THANKS */
+/* STACK */
 
-Frameworks: Next.js, React, Tailwind CSS, shadcn/ui
-Tooling: Turbopack, pnpm, TypeScript
-Hosting: GitHub Pages
-Icons: lucide-react
-Animations: motion (Framer Motion)
+Frameworks: Next.js 16.5, React 19.3, TypeScript 6.0, Tailwind CSS 4.3
+UI & Motion: Base UI, shadcn/ui, Motion 15, Pikaicons
+State: Zustand 5
+Hosting: GitHub Pages (Static Export)
 
 /* SITE */
 
-Last update: 2025
-Standards: HTML5, CSS3, ES2023+
-Components: React 19, Next.js 16
-Software: VSCodium, pnpm, Git
+Last update: 2026-12-30
+Standards: HTML5, CSS3, ES2023+, Schema.org JSON-LD, llms.txt
