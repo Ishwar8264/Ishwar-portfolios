@@ -66,8 +66,9 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
           </h2>
 
           <p className="text-sm leading-relaxed text-muted-foreground sm:text-[0.96rem]">
-            Interactive multi-screen product walkthroughs, architecture
-            highlights, and direct links to live production deployments.
+            Live Next.js, React, TypeScript &amp; full-stack engineering case
+            studies — Klakar, DiziVizi, and Nikharta Roop — with multi-screen
+            product walkthroughs, architecture breakdowns, and live deployments.
           </p>
         </BlurFade>
 

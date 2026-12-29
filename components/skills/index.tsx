@@ -106,9 +106,9 @@ export default function SkillsSection({ groups }: SkillsSectionProps) {
             </h2>
 
             <p className="text-sm leading-relaxed text-muted-foreground sm:text-[0.96rem]">
-              Organized around how I design, build, and ship production
-              software — strict TypeScript, accessible UI systems, predictable
-              state, secure APIs & auth, and measurable web performance.
+              Production Software Engineer toolkit spanning Next.js App Router,
+              React 19, TypeScript, Tailwind CSS v4, Zustand, Mapbox GL,
+              Node.js, PostgreSQL, Better Auth, and Core Web Vitals optimization.
             </p>
           </div>
 

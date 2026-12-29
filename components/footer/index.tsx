@@ -41,9 +41,10 @@ export default function FooterSection({ profile, contact }: FooterProps) {
             </a>
 
             <p className="text-xs leading-relaxed text-muted-foreground">
-              {profile.role} in {profile.location} — architecting and shipping
-              fast, scalable web platforms with Next.js, React, TypeScript, and
-              modern backend APIs.
+              {profile.role} based in Gurugram (Gurgaon / Noida / New Delhi —
+              Delhi NCR) with roots in Darbhanga &amp; Patna, Bihar — building
+              fast, scalable Next.js, React, TypeScript &amp; full-stack
+              platforms across North India and remote teams.
             </p>
 
             <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/8 px-3 py-1 font-mono text-[10.5px] font-medium text-emerald-700 dark:text-emerald-300">

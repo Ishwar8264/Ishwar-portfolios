@@ -90,8 +90,9 @@ export default function ExperienceSection({
           </h2>
 
           <p className="text-sm leading-relaxed text-muted-foreground sm:text-[0.96rem]">
-            Full-time Software Engineer roles shipping live platforms end-to-end
-            — with direct links to shipped products and official technologies.
+            Full-time Software Engineer roles in Gurugram (Gurgaon), India at
+            Riverhead Software Pvt. Ltd. and Recon Aesthetics — shipping Next.js,
+            React &amp; TypeScript platforms with verified live product links.
           </p>
         </BlurFade>
 

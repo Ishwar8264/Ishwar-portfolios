@@ -173,9 +173,19 @@ export default function ContactSection({ contact }: ContactSectionProps) {
                     <strong className="font-semibold text-foreground">
                       Software Engineer
                     </strong>{" "}
-                    roles building fast, scalable products with Next.js, React,
-                    TypeScript, and modern backend APIs. Share your team, role
-                    scope, and location — I respond within 24 hours.
+                    &amp;{" "}
+                    <strong className="font-semibold text-foreground">
+                      Forward Deployed Software Engineer (FDE / FDSE)
+                    </strong>{" "}
+                    roles across{" "}
+                    <strong className="font-medium text-foreground/90">
+                      Gurugram (Gurgaon), Noida, New Delhi &amp; Delhi NCR
+                    </strong>
+                    ,{" "}
+                    <strong className="font-medium text-foreground/90">
+                      Bihar (Patna &amp; Darbhanga), North India
+                    </strong>
+                    , and remote AI &amp; product startups.
                   </p>
                 </div>
 
@@ -241,13 +251,13 @@ export default function ContactSection({ contact }: ContactSectionProps) {
                 >
                   <div className="flex items-center gap-2 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                     <BriefcaseJobContrastIcon className="size-3.5 text-emerald-500 dark:text-emerald-400" />
-                    <span>Role Preference</span>
+                    <span>Target Roles</span>
                   </div>
                   <p className="mt-1.5 text-sm font-bold tracking-tight text-foreground">
-                    Software Engineer
+                    Software Engineer · FDE
                   </p>
                   <p className="mt-0.5 text-xs text-muted-foreground">
-                    Full-time · Product &amp; Startup Teams
+                    Forward Deployed (FDSE) · Full-Stack · Product
                   </p>
                 </MagicCard>
 
@@ -261,13 +271,13 @@ export default function ContactSection({ contact }: ContactSectionProps) {
                 >
                   <div className="flex items-center gap-2 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                     <MapPinContrastIcon className="size-3.5 text-cyan-500 dark:text-cyan-400" />
-                    <span>Base &amp; Timezone</span>
+                    <span>Regions &amp; Work Mode</span>
                   </div>
                   <p className="mt-1.5 text-sm font-bold tracking-tight text-foreground">
-                    Gurugram, Haryana, India
+                    Gurugram · Noida · Delhi NCR
                   </p>
                   <p className="mt-0.5 text-xs text-muted-foreground">
-                    NCR On-site · Hybrid · Remote (IST)
+                    Bihar (Patna / Darbhanga) · North India · Remote
                   </p>
                 </MagicCard>
               </div>

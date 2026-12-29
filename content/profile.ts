@@ -11,11 +11,11 @@ export const profileData: ProfileData = {
   educationInstitution: "All Saints' College of Technology, Bhopal",
   educationPeriod: "2023 — 2026",
   tagline:
-    "Software Engineer building fast, scalable Next.js, React & TypeScript applications.",
+    "Software Engineer in Gurugram building fast, scalable Next.js, React, TypeScript & full-stack web applications.",
   heroPitch:
-    "Nearly 2 years of production experience shipping startup web platforms (Klakar & DiziVizi) with Next.js App Router, React, TypeScript, Tailwind CSS, and Zustand — focused on reusable architecture, RBAC auth flows, and Core Web Vitals.",
+    "Nearly 2 years of production experience in Gurugram (Gurgaon) shipping live web platforms — Klakar, DiziVizi, and Nikharta Roop — with Next.js App Router, React, TypeScript, Tailwind CSS, Zustand, Better Auth, Mapbox GL, and scalable REST APIs.",
   summary:
-    "Ishwar Sahani is a Software Engineer based in Gurugram, Haryana, India, with nearly 2 years of experience building production-ready web applications using Next.js, React.js, TypeScript, Tailwind CSS, and Zustand. Currently at Riverhead Software Pvt. Ltd. engineering core product modules for Klakar and DiziVizi, and previously at Recon Aesthetics Pvt. Ltd.",
+    "Ishwar Sahani (Ishwar Kumar) is a Software Engineer based in Gurugram (Gurgaon), Haryana, India, open to full-time Software Engineer and Forward Deployed Software Engineer (FDE / FDSE) roles. With nearly 2 years of experience engineering production web applications using Next.js, React.js, TypeScript, Tailwind CSS, Zustand, Better Auth, Mapbox GL, Node.js, and PostgreSQL, he currently works at Riverhead Software Pvt. Ltd. building Klakar and DiziVizi, solo-architected Nikharta Roop end-to-end, and previously worked at Recon Aesthetics Pvt. Ltd.",
   aboutParagraphs: [
     "Software Engineer at Riverhead Software Pvt. Ltd. in Gurugram, building and scaling live web platforms end-to-end — bridging clean UI systems with resilient backend APIs, database schemas, and production reliability.",
     "Shipped production engineering across Klakar (creator network across 42+ countries), DiziVizi (3D Mapbox world video atlas with 1.1M+ geo-tagged videos across 195 countries), and Nikharta Roop (solo full-stack salon booking, beauty e-commerce, Better Auth, and payment platform).",

@@ -204,7 +204,8 @@ export default function AboutSection({
                   {/* High-Contrast Lead Statement (Replaces Flat Gray Wall of Text) */}
                   <div className="space-y-3">
                     <p className="text-[13.5px] leading-relaxed text-muted-foreground sm:text-[0.92rem]">
-                      Building and scaling live production web platforms as a{" "}
+                      Building and scaling live Next.js, React &amp; TypeScript
+                      web platforms as a{" "}
                       <strong className="font-semibold text-foreground">
                         Software Engineer
                       </strong>{" "}
@@ -212,8 +213,9 @@ export default function AboutSection({
                       <strong className="font-semibold text-foreground">
                         Riverhead Software Pvt. Ltd.
                       </strong>{" "}
-                      — bridging pixel-clean UI systems with resilient backend
-                      APIs, database schemas, and fast user experiences.
+                      in Gurugram (Gurgaon), India — bridging pixel-clean UI
+                      systems with resilient backend APIs, database schemas, and
+                      fast user experiences.
                     </p>
 
                     {/* Clickable Live Production Platforms Strip */}
@@ -328,10 +330,10 @@ export default function AboutSection({
                     </span>
                   </div>
                   <p className="mt-2.5 text-sm font-bold tracking-tight text-foreground">
-                    {profile.location}
+                    Gurugram · Noida · Delhi NCR
                   </p>
                   <p className="mt-0.5 text-xs text-muted-foreground">
-                    On-site (Delhi NCR) · Hybrid · Remote
+                    On-site (NCR) · Bihar · North India · Remote
                   </p>
                   <p className="mt-1 font-mono text-[11px] font-medium text-emerald-600 dark:text-emerald-300">
                     IST (UTC+05:30) · English &amp; Hindi

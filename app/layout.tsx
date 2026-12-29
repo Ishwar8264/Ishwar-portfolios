@@ -40,6 +40,9 @@ export const metadata: Metadata = {
   referrer: "origin-when-cross-origin",
   alternates: {
     canonical: absoluteUrl("/"),
+    types: {
+      "text/plain": absoluteUrl("/llms.txt"),
+    },
   },
   openGraph: {
     type: "profile",

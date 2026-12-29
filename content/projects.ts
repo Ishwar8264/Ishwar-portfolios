@@ -199,7 +199,7 @@ export const featuredProjects: ProjectData[] = [
     period: "2026 — Present",
     company: "End-to-End Product, Backend & DB Architecture",
     description:
-      "Solo-designed and engineered the entire full-stack platform from scratch — product UI/UX, relational database schema, backend APIs, Better Auth security, online payment checkout, live specialist slot booking, pan-India retail shop, and Admin Studio CMS.",
+      "Solo-designed and engineered the entire full-stack platform from scratch — product UI/UX, relational database schema, backend APIs, Better Auth security, online payment checkout, live specialist slot booking for Darbhanga, Bihar, pan-India beauty retail shop, and Admin Studio CMS.",
     metrics: [
       { value: "End-to-End", label: "Product, API & DB Design" },
       { value: "Better Auth", label: "RBAC & Device Sessions" },
@@ -271,7 +271,7 @@ export const featuredProjects: ProjectData[] = [
     status: "Live Production",
     caseStudy: {
       overview:
-        "Nikharta Roop unifies live specialist salon appointment booking, pan-India beauty product e-commerce, vertical video reels, and a custom back-office Admin Studio CMS into one production platform.",
+        "Nikharta Roop unifies live specialist salon appointment booking in Darbhanga, Bihar (serving Mithila & Bihar clients), pan-India beauty product e-commerce, vertical video reels, and a custom back-office Admin Studio CMS into one production platform.",
       challenge:
         "Architecting a cohesive full-stack system solo — spanning customer storefront UX, real-time appointment slot availability, multi-method Indian payments, secure multi-device authentication, and self-serve admin publishing.",
       architecture: [

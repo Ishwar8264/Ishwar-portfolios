@@ -56,7 +56,7 @@ export default function HomeSection({ profile, contact }: HomeSectionProps) {
     {
       label: "Core Focus",
       value: "Next.js • TypeScript",
-      detail: "Tailwind v4 • Zustand • RBAC",
+      detail: "React 19 • Zustand • Better Auth",
       from: "#a855f7",
       to: "#38bdf8",
       icon: LayerThreeContrastIcon,
@@ -132,6 +132,11 @@ export default function HomeSection({ profile, contact }: HomeSectionProps) {
               >
                 Sahani
               </AnimatedGradientText>
+              <span className="sr-only">
+                {" "}
+                — Software Engineer in Gurugram, India (Next.js, React &amp;
+                TypeScript)
+              </span>
             </h1>
 
             <p className="max-w-2xl text-lg leading-snug font-medium tracking-tight text-foreground/90 sm:text-2xl">

@@ -32,15 +32,22 @@ export default async function Home() {
        */}
       <p className="sr-only">
         Ishwar Sahani (also known as Ishwar Kumar) is a Software Engineer based
-        in Gurugram, Haryana, India, with nearly 2 years of production
-        experience building web applications using Next.js, React.js,
-        TypeScript, Tailwind CSS, Zustand, Mapbox GL, and Better Auth. He works
-        full-time as a Software Engineer at Riverhead Software Pvt. Ltd.
-        building Klakar and DiziVizi, solo-architected the full-stack Nikharta
-        Roop booking and e-commerce platform, and previously worked at Recon
-        Aesthetics Private Limited. He holds a B.Tech in Computer Science and
-        Engineering from All Saints&apos; College of Technology and is open to
-        full-time Software Engineer opportunities.
+        in Gurugram (Gurgaon), Delhi NCR, Haryana, India — serving product and
+        startup engineering teams across Gurugram, Noida, Greater Noida, New
+        Delhi, Faridabad, Ghaziabad (Delhi NCR), Patna and Darbhanga (Bihar),
+        Chandigarh, Jaipur, Lucknow (North India), and Pan-India remote roles.
+        With nearly 2 years of production experience building full-stack and
+        modern web applications using Next.js App Router, React 19, TypeScript,
+        Tailwind CSS v4, Zustand, Redux Toolkit, Mapbox GL, Better Auth,
+        Node.js, Express.js, PostgreSQL, and MongoDB, he works full-time as a
+        Software Engineer at Riverhead Software Pvt. Ltd. building Klakar and
+        DiziVizi, solo-architected the full-stack Nikharta Roop salon booking
+        and beauty e-commerce platform in Darbhanga, Bihar, and previously
+        worked at Recon Aesthetics Private Limited. He holds a B.Tech in
+        Computer Science and Engineering from All Saints&apos; College of
+        Technology and is open to full-time Software Engineer, Forward Deployed
+        Software Engineer (FDE / FDSE), and Full-Stack Product Engineer
+        opportunities.
       </p>
 
       {/* 2027 Proof-First Recruiter Flow */}
