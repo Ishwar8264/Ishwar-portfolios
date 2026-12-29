@@ -20,6 +20,14 @@
       "name": "briefcase-job",
       "variant": "contrast"
     },
+    "calendar-check-duo-stroke": {
+      "name": "calendar-check",
+      "variant": "duo-stroke"
+    },
+    "calendar-default-duo-stroke": {
+      "name": "calendar-default",
+      "variant": "duo-stroke"
+    },
     "check-tick-circle-contrast": {
       "name": "check-tick-circle",
       "variant": "contrast"
@@ -52,6 +60,10 @@
       "name": "download-bar-down",
       "variant": "duo-stroke"
     },
+    "external-link-square-duo-stroke": {
+      "name": "external-link-square",
+      "variant": "duo-stroke"
+    },
     "github-contrast": {
       "name": "github",
       "variant": "contrast"
@@ -59,6 +71,10 @@
     "github-solid": {
       "name": "github",
       "variant": "solid"
+    },
+    "globe": {
+      "name": "globe",
+      "variant": "contrast"
     },
     "layer-three-contrast": {
       "name": "layer-three",
@@ -76,6 +92,10 @@
       "name": "linkedin",
       "variant": "solid"
     },
+    "map": {
+      "name": "map",
+      "variant": "contrast"
+    },
     "map-pin-contrast": {
       "name": "map-pin",
       "variant": "contrast"
@@ -87,6 +107,10 @@
     "rocket-ship-duo-solid": {
       "name": "rocket-ship",
       "variant": "duo-solid"
+    },
+    "shield": {
+      "name": "shield",
+      "variant": "contrast"
     },
     "sparkle-ai-01-contrast": {
       "name": "sparkle-ai-01",
