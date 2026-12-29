@@ -11,10 +11,12 @@ import { experienceData } from "@/content/experience";
 import { contactData, profileData } from "@/content/profile";
 import { featuredProjects } from "@/content/projects";
 import { skillGroups } from "@/content/skills";
+import { getInitialGithubSnapshot } from "@/lib/github";
 import { buildJsonLdGraph } from "@/lib/seo";
 
-export default function Home() {
+export default async function Home() {
   const jsonLd = buildJsonLdGraph();
+  const initialGithubData = await getInitialGithubSnapshot("Ishwar8264");
 
   return (
     <main className="bg-background text-foreground">
@@ -45,7 +47,11 @@ export default function Home() {
       <ExperienceSection experiences={experienceData} />
       <ProjectsSection projects={featuredProjects} />
       <SkillsSection groups={skillGroups} />
-      <AboutSection profile={profileData} githubUrl={contactData.github} />
+      <AboutSection
+        profile={profileData}
+        githubUrl={contactData.github}
+        initialGithubData={initialGithubData}
+      />
       <CertificationsSection certifications={certificationsData} />
       <ContactSection contact={contactData} />
       <FooterSection profile={profileData} contact={contactData} />

@@ -139,6 +139,14 @@
     "sparkle-ai-01-solid": {
       "name": "sparkle-ai-01",
       "variant": "solid"
+    },
+    "star": {
+      "name": "star",
+      "variant": "contrast"
+    },
+    "user-default": {
+      "name": "user-default",
+      "variant": "contrast"
     }
   }
 }

@@ -17,9 +17,9 @@ export const profileData: ProfileData = {
   summary:
     "Ishwar Sahani is a Software Engineer based in Gurugram, Haryana, India, with nearly 2 years of experience building production-ready web applications using Next.js, React.js, TypeScript, Tailwind CSS, and Zustand. Currently at Riverhead Software Pvt. Ltd. engineering core product modules for Klakar and DiziVizi, and previously at Recon Aesthetics Pvt. Ltd.",
   aboutParagraphs: [
-    "I'm a Software Engineer at Riverhead Software Pvt. Ltd. in Gurugram, where I build and scale user-facing web platforms across the complete product lifecycle — from early Figma specs to production releases.",
-    "Over the past two years across Riverhead Software and Recon Aesthetics, I've owned complex product surfaces on Klakar (a creator network across 42+ countries with AI discovery, custom themes, and messaging) and DiziVizi (an interactive 3D Mapbox world video map spanning 1.1M+ geo-tagged videos across 195 countries). My day-to-day work centers on reusable shadcn/ui + Tailwind component systems, predictable client state with Zustand and Redux Toolkit, protected routes with role-based access control (RBAC), and resilient REST API integrations.",
-    "I care deeply about the engineering details users actually feel: crisp keyboard accessibility, fast Core Web Vitals, SEO-first Server Component architecture, and clean TypeScript codebases that teams can ship in without friction.",
+    "Software Engineer at Riverhead Software Pvt. Ltd. in Gurugram, building and scaling live web platforms end-to-end — bridging clean UI systems with resilient backend APIs, database schemas, and production reliability.",
+    "Shipped production engineering across Klakar (creator network across 42+ countries), DiziVizi (3D Mapbox world video atlas with 1.1M+ geo-tagged videos across 195 countries), and Nikharta Roop (solo full-stack salon booking, beauty e-commerce, Better Auth, and payment platform).",
+    "Focused on strict TypeScript contracts, predictable Zustand state, multi-device RBAC & session security, accessible shadcn/ui systems, and fast SEO-first Next.js Server Components.",
   ],
   focus: [
     "Next.js App Router",
