@@ -28,6 +28,10 @@
       "name": "calendar-default",
       "variant": "duo-stroke"
     },
+    "chat-default": {
+      "name": "chat-default",
+      "variant": "contrast"
+    },
     "check-tick-circle-contrast": {
       "name": "check-tick-circle",
       "variant": "contrast"
@@ -76,6 +80,10 @@
       "name": "download-bar-down",
       "variant": "duo-stroke"
     },
+    "envelope-default": {
+      "name": "envelope-default",
+      "variant": "contrast"
+    },
     "external-link-square-duo-stroke": {
       "name": "external-link-square",
       "variant": "duo-stroke"
@@ -114,6 +122,10 @@
     },
     "map-pin-contrast": {
       "name": "map-pin",
+      "variant": "contrast"
+    },
+    "phone": {
+      "name": "phone",
       "variant": "contrast"
     },
     "photo-image-default": {
