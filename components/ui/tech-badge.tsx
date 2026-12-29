@@ -188,6 +188,18 @@ function SwaggerSvg() {
   );
 }
 
+function MapboxSvg() {
+  return (
+    <svg viewBox="0 0 128 128" className="size-3.5 shrink-0" aria-hidden="true">
+      <circle cx="64" cy="64" r="61" fill="#4264FB" />
+      <path
+        fill="#ffffff"
+        d="M64 26c-19.9 0-36 15.6-36 34.8 0 8.5 3.3 16.6 9.3 22.8L64 108l26.7-24.4c6-6.2 9.3-14.3 9.3-22.8C100 41.6 83.9 26 64 26zm0 15.2 5.4 12.1 12.1 5.4-12.1 5.4L64 76.2l-5.4-12.1-12.1-5.4 12.1-5.4L64 41.2z"
+      />
+    </svg>
+  );
+}
+
 const TECH_REGISTRY: Record<string, TechMeta> = {
   "next.js": {
     label: "Next.js",
@@ -277,10 +289,25 @@ const TECH_REGISTRY: Record<string, TechMeta> = {
   },
   "interactive maps": {
     label: "Interactive Maps",
-    href: "https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API",
+    href: "https://www.mapbox.com/mapbox-gljs",
     renderIcon: () => (
       <MapIcon className="size-3.5 shrink-0 text-cyan-500 dark:text-cyan-400" />
     ),
+  },
+  mapbox: {
+    label: "Mapbox GL",
+    href: "https://www.mapbox.com/mapbox-gljs",
+    renderIcon: () => <MapboxSvg />,
+  },
+  "mapbox gl": {
+    label: "Mapbox GL",
+    href: "https://www.mapbox.com/mapbox-gljs",
+    renderIcon: () => <MapboxSvg />,
+  },
+  "mapbox gl js": {
+    label: "Mapbox GL",
+    href: "https://www.mapbox.com/mapbox-gljs",
+    renderIcon: () => <MapboxSvg />,
   },
   "rest apis": {
     label: "REST APIs",

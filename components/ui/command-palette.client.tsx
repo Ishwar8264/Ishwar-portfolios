@@ -69,8 +69,8 @@ const ALL_ITEMS: PaletteItem[] = [
   },
   {
     id: "nav-projects",
-    label: "Projects & Case Studies",
-    hint: "Klakar, DiziVizi, Sandhee & Learning Network",
+    label: "Featured Work",
+    hint: "Klakar & DiziVizi live production platforms",
     group: "Navigate",
     href: "#projects",
     icon: FolderGit2,

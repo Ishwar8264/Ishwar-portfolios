@@ -95,4 +95,98 @@ export const featuredProjects: ProjectData[] = [
       ],
     },
   },
+  {
+    slug: "dizivizi",
+    tier: "flagship",
+    title: "DiziVizi",
+    subtitle: "Geo + Time Tagged World Video Map, 3D Mapbox Explorer & Social Feed",
+    role: "Software Engineer",
+    period: "Apr 2026 — Present",
+    company: "Riverhead Software Pvt. Ltd.",
+    description:
+      "Production frontend for a global geo- and time-tagged video discovery platform (1.1M+ tagged videos across 195 countries) turning public videos into an interactive 3D world map with historical timeline filtering and creator feeds.",
+    metrics: [
+      { value: "1.1M+", label: "Geo-Tagged Videos" },
+      { value: "195", label: "Countries Explored" },
+      { value: "3.3K+", label: "YouTube Channels" },
+    ],
+    highlights: [
+      "Engineered the split-screen Mapbox GL explorer with 3D pitch controls, custom video thumbnail markers, and synchronized list/grid feeds.",
+      "Built interactive geo-pin video preview popovers, location autocomplete search, and the 1926–2026 historical timeline range explorer.",
+      "Shipped authenticated social feeds with audience post creation, grouped multi-video channel updates, and real-time notifications.",
+      "Developed the 9-tab creator hub (Videos, Requests, Playlists, Channels, My Maps) with multi-criteria date, category, and keyword filtering.",
+    ],
+    stack: [
+      "Next.js",
+      "React.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Mapbox GL",
+      "Zustand",
+      "shadcn/ui",
+      "RBAC & Auth",
+      "REST APIs",
+    ],
+    liveUrl: "https://dizivizi.com/",
+    imageSrc: "/images/projects/dizivizi/01-platform-hero.webp",
+    imageAlt: "DiziVizi interactive geo and time tagged world video map landing hero",
+    gallery: [
+      {
+        src: "/images/projects/dizivizi/01-platform-hero.webp",
+        alt: "DiziVizi landing hero with 1.1M+ geo-tagged videos and 1926-2026 timeline",
+        label: "Platform Hero",
+        title: "Global Landing Hero & 1926–2026 Timeline Explorer",
+        caption:
+          "Public discovery entry showcasing 1,101,852+ geo-tagged videos across 195 countries, instant city quick-jumps (Mumbai, London, SF, Paris), and the 100-year historical timeline slider.",
+      },
+      {
+        src: "/images/projects/dizivizi/02-interactive-map-explore.webp",
+        alt: "DiziVizi interactive dark Mapbox 3D explorer and split video directory",
+        label: "3D Map Explore",
+        title: "Synchronized Mapbox GL Explorer & Split Video Feed",
+        caption:
+          "Resizable split workspace pairing an interactive dark Mapbox canvas (3D controls, location search, custom thumbnail pins, and + Add video) with a live List/Grid video directory.",
+      },
+      {
+        src: "/images/projects/dizivizi/03-map-marker-preview.webp",
+        alt: "DiziVizi in-map geo-pin video preview popover and user menu",
+        label: "Map Pin Card",
+        title: "Interactive Geo-Pin Video Popover & Map Navigation",
+        caption:
+          "In-map rich video preview popover triggered directly from geo-coordinate thumbnail pins with channel attribution, recording date, playback trigger, and quick My Maps controls.",
+      },
+      {
+        src: "/images/projects/dizivizi/04-social-activity-feed.webp",
+        alt: "DiziVizi authenticated creator social feed and post composer",
+        label: "Social Feed",
+        title: "Creator Activity Stream, Audience Composer & Notifications",
+        caption:
+          "Authenticated Home stream featuring an audience post composer, live unread notification counters, grouped channel video drops, and Like/Comment/Share interactions.",
+      },
+      {
+        src: "/images/projects/dizivizi/05-member-videos-library.webp",
+        alt: "DiziVizi 9-tab creator hub and multi-filter video library",
+        label: "Creator Hub",
+        title: "9-Tab Member Video Library & Multi-Criteria Filtering",
+        caption:
+          "Comprehensive member workspace across Videos, Requests, Playlists, Channels, and My Maps with keyword search, recording-date sort, category, and date-range filters.",
+      },
+    ],
+    status: "Live Production",
+    caseStudy: {
+      overview:
+        "DiziVizi maps over 1.1 million public videos by geographic coordinates and recording date so anyone can explore cities, neighborhoods, and historical moments from 1926 to today.",
+      challenge:
+        "Synchronizing dense interactive Mapbox GL video pin clusters with resizable list/grid feeds, timeline range filters, and rich media cards while keeping panning and search responsive.",
+      architecture: [
+        "Next.js App Router pairing SEO-friendly public city/video discovery routes with client-side Mapbox GL 3D canvases and split-pane explorers.",
+        "Shared state coordination across map bounds, keyword queries, category/date filters, and active marker popovers.",
+        "Modular 9-tab creator workspace supporting playlists, video requests, custom maps, and social engagement streams.",
+      ],
+      impact: [
+        "Serving discovery across 1,101,852+ geo-tagged videos, 3,300+ YouTube channels, and 195 countries.",
+        "Delivered responsive map-to-feed exploration, social activity streams, and multi-filter member libraries in live production.",
+      ],
+    },
+  },
 ];

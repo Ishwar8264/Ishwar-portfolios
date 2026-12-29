@@ -1,4 +1,6 @@
-import { profileData, contactData } from "@/content/profile";
+import { certificationsData } from "@/content/certifications";
+import { experienceData } from "@/content/experience";
+import { contactData, profileData, resumeHref } from "@/content/profile";
 import { featuredProjects } from "@/content/projects";
 
 /** Shared metadata and structured data for the portfolio. */
@@ -9,20 +11,17 @@ export const siteConfig = {
   alternateName: "Ishwar Kumar",
   /** Short brand handle used in navbars, PWA manifests, OG `site_name`. */
   shortName: "Ishwar",
-  /** Concise identity, frontend role, and location for search results. */
-  title:
-    "Ishwar Sahani | Software Engineer in Gurugram",
+  /** Concise identity, role, and location for search results. */
+  title: "Ishwar Sahani | Software Engineer in Gurugram",
   /**
    * Meta description — 150-160 chars. Front-loaded with the primary
    * entity + role + location so snippets read cleanly on Google.
    */
   description:
-    "Ishwar Sahani, Software Engineer in Gurugram (Gurgaon), building Next.js, React, and TypeScript products. Open to full-time Software Engineer roles.",
+    "Ishwar Sahani, Software Engineer in Gurugram building Next.js, React, and TypeScript platforms (Klakar & DiziVizi). Open to full-time Software Engineer roles.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://ishwar8264.github.io",
   locale: "en_IN",
-  /** Canonical locale code used in hreflang / OG `locale`. */
   ogLocale: "en_IN",
-  /** Geographic coordinates-ish for local SEO (Gurugram). */
   geo: {
     region: "IN-HR",
     placename: "Gurugram, Haryana, India",
@@ -30,7 +29,7 @@ export const siteConfig = {
     icbm: "28.4595, 77.0266",
   },
   profileImage: {
-    path: "/images/profile/img-2.jpeg",
+    path: "/images/profile/img-2.webp",
     width: 899,
     height: 1599,
     alt: "Portrait of Ishwar Sahani, Software Engineer in Gurugram, India",
@@ -41,59 +40,20 @@ export const siteConfig = {
     height: 512,
     alt: "Ishwar Sahani — personal brand logo",
   },
-  /** Technologies and role terms describing the portfolio. */
+  /** Focused, zero-stuffing 2027 entity & stack identifiers. */
   keywords: [
-    // Person name variants — entity resolution for AI engines
     "Ishwar Sahani",
     "Ishwar Kumar",
-    "Ishwar Sahani Frontend Developer",
-    "Ishwar Kumar Developer",
-    // Role variants — primary intent
-    "Frontend Developer",
-    "Frontend Developer India",
-    "Frontend Developer Gurugram",
-    "Frontend Developer Gurgaon",
-    "Frontend Engineer",
-    "Frontend Engineer Gurgaon",
-    "Frontend Engineer Gurugram",
-    "Front End Developer Gurgaon",
-    "Front End Engineer Gurugram",
     "Software Engineer",
-    "Software Engineer Gurgaon",
     "Software Engineer Gurugram",
-    "Frontend Software Engineer",
-    "Frontend Software Engineer Gurgaon",
-    "React Developer Gurgaon",
-    "React Developer Gurugram",
-    "Next.js Developer Gurgaon",
-    "Next.js Developer Gurugram",
-    "JavaScript Developer Gurgaon",
-    "TypeScript Developer Gurgaon",
-    "React Developer India",
-    "Next.js Developer India",
-    "Next.js Full Stack Developer",
-    "Node.js Developer India",
-    "Full Stack Developer India",
-    "JavaScript Developer Gurugram",
-    "TypeScript Developer India",
-    // Stack variants — technical SEO
-    "MERN Stack Developer India",
-    "PERN Stack Developer India",
-    "Next.js Developer",
-    "React.js Developer",
-    "Node.js Developer",
-    "TypeScript Developer",
-    "Tailwind CSS Developer",
-    // Skill variants — long-tail
-    "API Integration Developer",
-    "REST API Integration",
-    "Responsive Web Developer India",
-    "SEO-Friendly Web Development",
-    "Web Developer India",
-    // Brand / location
-    "Ishwar Sahani Portfolio",
-    "Ishwar Sahani GitHub",
-    "Ishwar Sahani LinkedIn",
+    "Riverhead Software Pvt. Ltd.",
+    "Klakar",
+    "DiziVizi",
+    "Next.js",
+    "React.js",
+    "TypeScript",
+    "Tailwind CSS",
+    "Zustand",
   ],
   social: {
     linkedIn: "https://www.linkedin.com/in/ishwarsahani/",
@@ -101,28 +61,19 @@ export const siteConfig = {
   },
 } as const;
 
-/**
- * Topic authority — used in JSON-LD Person.knowsAbout and in the LLM-friendly
- * `llms.txt` file at the site root. Each entry is a defensible, factual skill
- * that AI engines can quote directly when answering "what does Ishwar do?"
- */
 export const TOPIC_AUTHORITY = [
   "Next.js (App Router, Server Components, Turbopack)",
-  "React.js (Hooks, Server Components, Suspense)",
-  "Node.js (REST API design, Express)",
-  "TypeScript (type-safe APIs, generics)",
-  "JavaScript (ES2023+, modern async patterns)",
-  "MERN Stack (MongoDB, Express, React, Node.js)",
-  "PERN Stack (PostgreSQL, Express, React, Node.js)",
+  "React.js (React 19, Hooks, Server Components, Suspense)",
+  "TypeScript (strict typing, generics, API contracts)",
   "Tailwind CSS (v4, design tokens, responsive UI)",
-  "HTML5 (semantic markup, accessibility)",
-  "CSS3 (Grid, Flexbox, container queries)",
-  "REST API Integration (fetch, React Query, SWR)",
-  "Responsive Web Design (mobile-first, container queries)",
-  "Web Performance (Core Web Vitals, image optimization)",
-  "SEO for Single Page Apps (metadata, JSON-LD, sitemaps)",
-  "Git & GitHub (workflow, code review, Actions CI/CD)",
-  "PWA (service workers, manifest, install prompts)",
+  "Zustand & Redux Toolkit (predictable client state)",
+  "Mapbox GL JS (interactive 3D maps, geo-pin clustering)",
+  "shadcn/ui & Radix UI (accessible component primitives)",
+  "Authentication & Role-Based Access Control (RBAC)",
+  "REST API Integration (Swagger UI, typed client layers)",
+  "Web Performance (Core Web Vitals, asset optimization)",
+  "Technical SEO & GEO (metadata, JSON-LD, llms.txt, sitemaps)",
+  "Node.js, Express, PostgreSQL & MongoDB",
 ] as const;
 
 export function getSiteUrl() {
@@ -135,12 +86,14 @@ export function absoluteUrl(path = "/") {
   return new URL(path, `${getSiteUrl()}/`).toString();
 }
 
-/** Builds identity and project markup from the portfolio content. */
+/** Builds Schema.org identity, employment, credential, and project graph from content/*.ts. */
 export function buildJsonLdGraph() {
   const siteUrl = getSiteUrl();
   const pageUrl = absoluteUrl("/");
   const profileImageUrl = absoluteUrl(siteConfig.profileImage.path);
   const logoUrl = absoluteUrl(siteConfig.logo.path);
+  const currentEmployer =
+    experienceData.find((item) => item.current) ?? experienceData[0];
 
   return {
     "@context": "https://schema.org",
@@ -163,6 +116,7 @@ export function buildJsonLdGraph() {
         name: siteConfig.title,
         description: siteConfig.description,
         inLanguage: "en-IN",
+        dateModified: "2026-12-30",
         isPartOf: { "@id": `${siteUrl}#website` },
         about: { "@id": `${siteUrl}#person` },
         mainEntity: { "@id": `${siteUrl}#person` },
@@ -185,21 +139,37 @@ export function buildJsonLdGraph() {
         image: profileImageUrl,
         description: siteConfig.description,
         jobTitle: profileData.role,
-        headline: `${profileData.role} — Next.js, React, Node.js | ${profileData.location}`,
+        headline: `${profileData.role} — Next.js, React, TypeScript | ${profileData.location}`,
         mainEntityOfPage: { "@id": `${siteUrl}#webpage` },
         sameAs: [
           contactData.linkedin,
           contactData.github,
-          `${siteUrl}/resume/resume_ishwar_sahani.pdf`,
+          absoluteUrl(resumeHref),
         ],
-        email: `mailto:${contactData.email}`,
+        email: contactData.email,
         telephone: contactData.phone,
-        knowsAbout: [...TOPIC_AUTHORITY, ...profileData.focus],
+        knowsAbout: Array.from(
+          new Set([...TOPIC_AUTHORITY, ...profileData.focus]),
+        ),
         knowsLanguage: ["en-IN", "hi-IN"],
         nationality: {
           "@type": "Country",
           name: "India",
         },
+        alumniOf: {
+          "@type": "CollegeOrUniversity",
+          name: profileData.educationInstitution,
+        },
+        hasCredential: certificationsData.map((cert) => ({
+          "@type": "EducationalOccupationalCredential",
+          name: cert.title,
+          credentialCategory: cert.kind,
+          recognizedBy: {
+            "@type": "Organization",
+            name: cert.issuer,
+          },
+          ...(cert.proofUrl ? { url: cert.proofUrl } : {}),
+        })),
         hasOccupation: {
           "@type": "Occupation",
           name: profileData.role,
@@ -209,13 +179,14 @@ export function buildJsonLdGraph() {
           },
           skills: TOPIC_AUTHORITY.join(", "),
         },
-        worksFor: [
-          {
-            "@type": "Organization",
-            name: "Klakar",
-            url: "https://klakar.com/",
-          },
-        ],
+        ...(currentEmployer
+          ? {
+              worksFor: {
+                "@type": "Organization",
+                name: currentEmployer.company,
+              },
+            }
+          : {}),
         address: {
           "@type": "PostalAddress",
           addressLocality: "Gurugram",
@@ -226,19 +197,22 @@ export function buildJsonLdGraph() {
       {
         "@type": "ItemList",
         "@id": `${siteUrl}#featured-projects`,
-        name: "Featured projects by Ishwar Sahani",
-        description:
-          `Featured frontend projects by ${siteConfig.name}: ${featuredProjects.map((project) => project.title).join(", ")}.`,
+        name: `Featured production platforms by ${siteConfig.name}`,
+        description: `Production web platforms engineered by ${siteConfig.name}: ${featuredProjects
+          .map((project) => project.title)
+          .join(", ")}.`,
         itemListElement: featuredProjects.map((project, index) => ({
           "@type": "ListItem",
           position: index + 1,
           item: {
-            "@type": "CreativeWork",
+            "@type": "SoftwareApplication",
             name: project.title,
+            applicationCategory: "WebApplication",
+            operatingSystem: "Web",
             description: project.description,
             url: project.liveUrl,
             image: absoluteUrl(project.imageSrc),
-            creator: { "@id": `${siteUrl}#person` },
+            author: { "@id": `${siteUrl}#person` },
             keywords: project.stack.join(", "),
           },
         })),

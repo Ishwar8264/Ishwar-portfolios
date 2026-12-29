@@ -69,7 +69,7 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
         </BlurFade>
 
         {/* Left-Right Balanced Project Showcases (Side-by-side from 768px md+ upward!) */}
-        <div className="space-y-5">
+        <div className="space-y-6">
           {projects.map((project, index) => {
             const domain = formatDomain(project.liveUrl);
             const galleryItems =
@@ -95,6 +95,7 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
                   <BorderBeam
                     size={150}
                     duration={11}
+                    initialOffset={(index * 50) % 100}
                     borderWidth={1.4}
                     borderRadius={24}
                     colorFrom="#38bdf8"
