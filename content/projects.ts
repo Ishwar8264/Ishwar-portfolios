@@ -5,16 +5,22 @@ export const featuredProjects: ProjectData[] = [
     slug: "klakar",
     tier: "flagship",
     title: "Klakar",
-    subtitle: "Creator Network, Portfolios, Gigs & AI Workflows",
+    subtitle: "Professional Creator Network, AI Discovery, Custom Themes & Messaging",
     role: "Software Engineer",
     period: "Aug 2025 — Present",
     company: "Riverhead Software Pvt. Ltd.",
     description:
-      "Production frontend architecture for an artist-focused network where creators showcase portfolios, discover jobs and events, list products, and run AI-assisted workflows.",
+      "Production frontend architecture for a live creator network (1,060+ profiles across 42+ countries) where artists build customizable portfolios, get AI profile reviews, discover opportunities, and collaborate via real-time messaging.",
+    metrics: [
+      { value: "1,060+", label: "Live Creator Profiles" },
+      { value: "42+", label: "Countries Reached" },
+      { value: "7+", label: "AI & Creator Modules" },
+    ],
     highlights: [
-      "Architected reusable shadcn/ui + Tailwind modules across profiles, events, jobs, and creator storefronts.",
-      "Implemented JWT/session authentication, protected routes, and role-based access control (RBAC) with Zustand state.",
-      "Tuned Next.js App Router rendering, SEO metadata, and image pipelines for strong Core Web Vitals.",
+      "Built authenticated creator profiles with live theme switching ('Own Theme' & 'Midnight'), AI Review, and media tabs.",
+      "Engineered the AI-powered Profiles directory with natural-language search, multi-filter controls, and grid/list views.",
+      "Shipped the real-time Messaging & Enquiry inbox with conversation filters, embedded media shares, and AI assist.",
+      "Implemented protected routes, role-based access control (RBAC), and typed Zustand state over REST APIs.",
     ],
     stack: [
       "Next.js",
@@ -23,108 +29,70 @@ export const featuredProjects: ProjectData[] = [
       "Tailwind CSS",
       "Zustand",
       "shadcn/ui",
-      "RBAC Auth",
-    ],
-    liveUrl: "https://klakar.com/",
-    imageSrc: "/images/projects/klakar.webp",
-    imageAlt: "Klakar artist network platform interface screenshot",
-    status: "Live Production",
-    caseStudy: {
-      overview:
-        "Klakar unifies portfolios, creative gigs, events, classes, and AI productivity tools into one platform for working artists and creative teams.",
-      challenge:
-        "Supporting multiple user roles (artists, recruiters, organizers) across rich media portfolios and multi-step forms without sacrificing mobile speed or SEO discoverability.",
-      architecture: [
-        "Next.js App Router architecture separating SEO-critical public creator profiles (Server Components) from interactive dashboard editors (Client Islands).",
-        "Centralized client state with Zustand paired with typed REST API clients tested against Swagger UI contracts.",
-        "Role-based route guards and permission-aware UI primitives built on Radix UI / shadcn/ui and Tailwind CSS.",
-      ],
-      impact: [
-        "Delivered cohesive UI modules across 5+ core product verticals from initial build through continuous production releases.",
-        "Reduced form and modal code duplication by standardizing shared field, validation, and dialog primitives.",
-        "Maintained fast first-load performance and crawlable public profile metadata for organic creator discovery.",
-      ],
-    },
-  },
-  {
-    slug: "dizivizi",
-    tier: "flagship",
-    title: "DiziVizi",
-    subtitle: "Map-Driven Location Video Discovery Platform",
-    role: "Software Engineer",
-    period: "Apr 2026 — Present",
-    company: "Riverhead Software Pvt. Ltd.",
-    description:
-      "Interactive map-based web platform where users explore, filter, and watch geo-tagged videos pinned to real-world places across desktop and mobile.",
-    highlights: [
-      "Built synchronized map-and-feed discovery flows with location search, category filtering, and pin clustering UX.",
-      "Engineered responsive video cards, modal/inline player states, and resilient API loading boundaries in TypeScript.",
-      "Optimized layout stability (CLS), keyboard accessibility, and crawlable location discovery metadata.",
-    ],
-    stack: [
-      "Next.js",
-      "React.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "Interactive Maps",
+      "Swagger UI",
+      "RBAC & Auth",
       "REST APIs",
     ],
-    liveUrl: "https://dizivizi.com/",
-    imageSrc: "/images/projects/dizivizi.webp",
-    imageAlt: "DiziVizi map-based video discovery platform preview",
+    liveUrl: "https://klakar.com/",
+    imageSrc: "/images/projects/klakar/01-platform-hero.webp",
+    imageAlt: "Klakar professional network for artists landing interface",
+    gallery: [
+      {
+        src: "/images/projects/klakar/01-platform-hero.webp",
+        alt: "Klakar landing hero and global platform navigation",
+        label: "Platform Hero",
+        title: "Platform Landing & Creator Ecosystem",
+        caption:
+          "Hero experience highlighting 1,000+ live profiles across 42+ countries, 7 AI tools, and unified navigation across Profiles, Services, Products, Classes, and Opportunities.",
+      },
+      {
+        src: "/images/projects/klakar/02-profiles-discovery.webp",
+        alt: "Klakar AI-powered creator profiles directory and search filters",
+        label: "AI Discovery",
+        title: "AI-Powered Profiles Directory & Filtering",
+        caption:
+          "Natural-language search ('wedding photographers in Goa'), multi-filter controls, grid/list toggle, and instant Follow actions across 1,061+ live creator cards.",
+      },
+      {
+        src: "/images/projects/klakar/03-creator-dashboard.webp",
+        alt: "Klakar authenticated creator profile with AI Review and Own Theme",
+        label: "Creator Profile",
+        title: "Creator Workspace, AI Review & Category Management",
+        caption:
+          "Authenticated creator profile (@ishwar-sahani) featuring one-click AI Review, custom theme controls, Portfolio/Media/Posts/Activity tabs, and creative taxonomy management.",
+      },
+      {
+        src: "/images/projects/klakar/04-custom-themes-portfolio.webp",
+        alt: "Klakar Midnight theme profile with structured experience timeline",
+        label: "Custom Themes",
+        title: "Dynamic 'Midnight' Theme & Experience Modules",
+        caption:
+          "Live user-customizable Midnight palette rendering structured work experience cards, social proof counters, and multi-discipline art categories.",
+      },
+      {
+        src: "/images/projects/klakar/05-realtime-messaging.webp",
+        alt: "Klakar real-time messaging and enquiry chat inbox",
+        label: "Messaging Inbox",
+        title: "Real-Time Messaging, Enquiries & Rich Media Shares",
+        caption:
+          "Full chat workspace with All/Enquiry/Unread/Personal/Group filters, conversation search, rich embedded post & media cards, and AI-assisted message input.",
+      },
+    ],
     status: "Live Production",
     caseStudy: {
       overview:
-        "DiziVizi connects short-form and regional video storytelling to real-world geography so users can explore places visually before visiting.",
+        "Klakar unifies creator portfolios, AI discovery, gigs, classes, marketplace products, and direct enquiry messaging into one platform for working artists worldwide.",
       challenge:
-        "Coordinating interactive map viewports, location search queries, and video feed playback smoothly across constrained mobile viewports as well as desktop split-views.",
+        "Supporting customizable creator profile themes, AI-assisted search across 1,000+ profiles, and rich media messaging without compromising mobile responsiveness or SEO.",
       architecture: [
-        "Typed Next.js + React component architecture synchronizing map bounds, active pin state, and paginated video feeds.",
-        "Responsive split-pane desktop layout adapting cleanly to touch-friendly bottom-sheet and card flows on mobile.",
-        "Structured REST API integration layer handling geo-search, filtering, and graceful empty/error states.",
+        "Next.js App Router separating crawlable public creator profiles (Server Components) from interactive theme editors and chat workspaces (Client Islands).",
+        "Predictable client state with Zustand paired with typed REST API layers verified against Swagger UI contracts.",
+        "Accessible, theme-aware UI primitives built on shadcn/ui, Radix/Base UI, and Tailwind CSS.",
       ],
       impact: [
-        "Shipped responsive location discovery and video playback experiences supporting continuous production releases.",
-        "Improved cross-device usability and Core Web Vitals through lazy media boundaries and zero-shift card skeletons.",
+        "Powering 1,060+ live creator profiles across 42+ countries in active production.",
+        "Shipped 5+ core product surfaces end-to-end from Figma design to production release.",
       ],
     },
-  },
-  {
-    slug: "sandhee",
-    tier: "client",
-    title: "Sandhee",
-    subtitle: "Modern Brand Website & Product Showcase",
-    role: "Frontend Developer",
-    period: "Client Delivery",
-    description:
-      "Fast, responsive React + Tailwind CSS brand storefront featuring clean product presentation, smooth interaction polish, and mobile-first layout execution.",
-    highlights: [
-      "Built reusable product showcase sections and responsive navigation with React, Vite, and Tailwind CSS.",
-      "Focused on visual hierarchy, fast asset loading, and cross-browser polish.",
-    ],
-    stack: ["React.js", "Vite", "Tailwind CSS", "Responsive UI"],
-    liveUrl: "https://sandhee.com/",
-    imageSrc: "/images/projects/sandhee.webp",
-    imageAlt: "Sandhee brand website screenshot",
-    status: "Client Project",
-  },
-  {
-    slug: "learning-network",
-    tier: "client",
-    title: "Learning Network",
-    subtitle: "Authenticated Learning & Task Workflow Portal",
-    role: "Frontend Developer",
-    period: "Client Delivery",
-    description:
-      "Production web portal for structured learning modules and task workflows with user authentication, responsive dashboards, and accessible content layouts.",
-    highlights: [
-      "Delivered authenticated task tracking and course module views across desktop, tablet, and mobile breakpoints.",
-      "Structured semantic HTML/CSS/JS views for clarity and low-bandwidth reliability.",
-    ],
-    stack: ["JavaScript", "HTML5", "CSS3", "Bootstrap", "Auth Flows"],
-    liveUrl: "https://learningnetwork.ictforag.com/",
-    imageSrc: "/images/projects/learning-network.webp",
-    imageAlt: "Learning Network platform screenshot",
-    status: "Client Project",
   },
 ];

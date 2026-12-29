@@ -31,6 +31,19 @@ export type SkillGroup = {
   items: string[];
 };
 
+export type ProjectGalleryItem = {
+  src: string;
+  alt: string;
+  label: string;
+  title: string;
+  caption: string;
+};
+
+export type ProjectMetric = {
+  value: string;
+  label: string;
+};
+
 export type ProjectCaseStudy = {
   overview: string;
   challenge: string;
@@ -52,6 +65,8 @@ export type ProjectData = {
   liveUrl: string;
   imageSrc: string;
   imageAlt: string;
+  gallery?: ProjectGalleryItem[];
+  metrics?: ProjectMetric[];
   repoUrl?: string;
   status: string;
   caseStudy?: ProjectCaseStudy;

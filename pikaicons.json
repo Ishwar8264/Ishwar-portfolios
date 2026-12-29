@@ -36,6 +36,14 @@
       "name": "check-tick-circle",
       "variant": "solid"
     },
+    "chevron-left-stroke": {
+      "name": "chevron-left",
+      "variant": "stroke"
+    },
+    "chevron-right-stroke": {
+      "name": "chevron-right",
+      "variant": "stroke"
+    },
     "code-duo-stroke": {
       "name": "code",
       "variant": "duo-stroke"
@@ -98,6 +106,10 @@
     },
     "map-pin-contrast": {
       "name": "map-pin",
+      "variant": "contrast"
+    },
+    "photo-image-default": {
+      "name": "photo-image-default",
       "variant": "contrast"
     },
     "rocket-ship-contrast": {

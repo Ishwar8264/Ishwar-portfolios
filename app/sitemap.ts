@@ -16,11 +16,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: siteUrl,
       changeFrequency: "weekly",
       priority: 1,
-      images: [
-        profileImageUrl,
-        logoUrl,
-        ...featuredProjects.map((project) => absoluteUrl(project.imageSrc)),
-      ],
+      images: Array.from(
+        new Set([
+          profileImageUrl,
+          logoUrl,
+          ...featuredProjects.flatMap((project) => [
+            absoluteUrl(project.imageSrc),
+            ...(project.gallery?.map((item) => absoluteUrl(item.src)) ?? []),
+          ]),
+        ]),
+      ),
     },
     {
       url: resumeUrl,
