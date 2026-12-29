@@ -14,19 +14,22 @@ export const experienceData: ExperienceData[] = [
     summary:
       "Building and scaling production frontend applications for two live consumer platforms — Klakar and DiziVizi — collaborating across product, backend, and QA teams from initial architecture to production releases.",
     focusAreas: [
-      "Next.js App Router",
+      "Next.js",
       "React.js",
       "TypeScript",
       "Tailwind CSS",
       "Zustand",
+      "shadcn/ui",
+      "Swagger UI",
       "RBAC & Auth",
+      "Interactive Maps",
       "REST APIs",
     ],
     highlights: [
-      "Engineered reusable UI component libraries, dynamic multi-step forms, and shared modules across startup product surfaces to accelerate feature delivery.",
-      "Implemented authentication workflows, protected routes, and role-based access control (RBAC) connected to REST APIs verified via Swagger UI and Postman.",
-      "Improved Core Web Vitals, accessibility, and technical SEO using Server Components, responsive layouts, and asset optimization.",
-      "Participated actively in code reviews, feature planning, production debugging, and release cycles in a fast-moving engineering team.",
+      "Engineered reusable UI component systems, dynamic multi-step forms, and shared modules across startup product surfaces.",
+      "Implemented authentication workflows, protected routes, and role-based access control (RBAC) tested against Swagger UI contracts.",
+      "Improved Core Web Vitals, keyboard accessibility, and technical SEO using Next.js Server Components and responsive layouts.",
+      "Contributed to code reviews, feature planning, production debugging, and continuous release cycles.",
     ],
     productTracks: [
       {
@@ -34,10 +37,10 @@ export const experienceData: ExperienceData[] = [
         url: "https://klakar.com/",
         period: "Aug 2025 — Present",
         tagline:
-          "Creative network platform for artist portfolios, events, jobs, products, and AI-powered workflows.",
+          "Creator network platform for artist portfolios, gigs, events, jobs, marketplace products, and AI workflows.",
         highlights: [
-          "Shipped core modules across profiles, events, jobs, marketplace products, and AI-assisted creator flows.",
-          "Built protected role-based dashboards and dynamic validated forms using Next.js, TypeScript, and Zustand.",
+          "Shipped core modules across profiles, events, jobs, products, and AI-assisted creator workflows.",
+          "Built protected role-based dashboards and validated forms using Next.js, TypeScript, and Zustand.",
         ],
         stack: ["Next.js", "TypeScript", "Tailwind CSS", "Zustand", "RBAC"],
       },
@@ -46,10 +49,10 @@ export const experienceData: ExperienceData[] = [
         url: "https://dizivizi.com/",
         period: "Apr 2026 — Present",
         tagline:
-          "Location-driven video discovery platform with interactive map exploration and geo-tagged feeds.",
+          "Location-driven video discovery platform with interactive map exploration and geo-tagged video feeds.",
         highlights: [
-          "Built interactive map-based video browsing, location search, and multi-criteria filtering interfaces.",
-          "Optimized responsive video listing layouts, SEO metadata, and cross-device playback UX.",
+          "Built synchronized map-and-feed video browsing, location search, and multi-criteria filtering.",
+          "Optimized responsive playback layouts, crawlable metadata, and cross-device UX.",
         ],
         stack: ["Next.js", "React.js", "TypeScript", "Interactive Maps", "REST APIs"],
       },
@@ -62,20 +65,20 @@ export const experienceData: ExperienceData[] = [
     period: "Feb 2025 — Aug 2025",
     location: "Gurugram, Haryana, India",
     summary:
-      "Developed and maintained responsive, high-performance web applications using React.js and Next.js, translating product designs into reliable customer-facing interfaces.",
+      "Developed and maintained responsive, high-performance web applications using React.js and Next.js, translating Figma design systems into reliable customer-facing interfaces.",
     focusAreas: [
       "React.js",
       "Next.js",
+      "TypeScript",
       "Tailwind CSS",
-      "Figma to Code",
-      "REST API Integration",
-      "Cross-Browser QA",
+      "Figma",
+      "REST APIs",
     ],
     highlights: [
-      "Translated Figma design systems into pixel-accurate, reusable React and Next.js components with consistent responsive behavior across desktop and mobile.",
-      "Integrated RESTful backend APIs with structured loading, empty, and error boundaries for dynamic user workflows.",
-      "Partnered with UI/UX designers and QA engineers to resolve layout regressions, refine interaction usability, and maintain cross-browser compatibility.",
-      "Refactored shared frontend views and component hierarchies to reduce duplication and improve page load performance.",
+      "Translated Figma designs into pixel-accurate, reusable React and Next.js components across desktop and mobile.",
+      "Integrated RESTful backend APIs with structured loading, empty, and error boundaries for dynamic user flows.",
+      "Partnered closely with UI/UX designers and QA teams to resolve layout regressions and refine usability.",
+      "Refactored shared views and component hierarchies to cut duplication and improve load performance.",
     ],
   },
 ];
