@@ -100,6 +100,7 @@ export type ExperienceData = {
 export type CertificationData = {
   title: string;
   issuer: string;
+  issuerUrl?: string;
   description: string;
   kind?: string;
   issuedAt?: string;

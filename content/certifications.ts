@@ -2,35 +2,42 @@ import type { CertificationData } from "@/types/portfolio";
 
 export const certificationsData: CertificationData[] = [
   {
-    title: "Frontend Developer (React)",
-    issuer: "HackerRank",
-    description:
-      "Role certification validating practical React.js component engineering, state management, lifecycle patterns, and modern JavaScript problem-solving.",
-    kind: "Role Certification",
-    issuedAt: "April 2025",
-    result: "Verified React Track",
-    skills: ["React.js", "JavaScript", "Component State", "Frontend Engineering"],
-  },
-  {
     title: "AI Fluency: Framework & Foundations",
     issuer: "Anthropic",
+    issuerUrl: "https://www.anthropic.com",
     description:
-      "Official Anthropic track covering foundation model literacy, structured prompting frameworks, and applied AI engineering workflows.",
-    kind: "Certificate",
+      "Official Anthropic credential covering foundation model architecture, structured prompting frameworks, evaluation rigor, and applied AI engineering workflows.",
+    kind: "Official Certificate",
     issuedAt: "March 2026",
     result: "Anthropic Verified",
     imageSrc: "/images/certifications/ai-fluency-framework-foundations.webp",
     imageAlt:
       "Anthropic AI Fluency Framework and Foundations certificate for Ishwar Sahani",
-    skills: ["AI Foundations", "Model Literacy", "AI Workflows", "Applied AI"],
+    skills: ["Applied AI", "Prompt Frameworks", "Model Evaluation", "TypeScript"],
+  },
+  {
+    title: "Frontend Developer (React)",
+    issuer: "HackerRank",
+    issuerUrl: "https://www.hackerrank.com",
+    credentialUrl:
+      "https://www.hackerrank.com/skills-directory/frontend_developer_react",
+    proofUrl: "https://www.linkedin.com/in/ishwarsahani/",
+    description:
+      "Timed hands-on role assessment validating React component architecture, state & hook patterns, asynchronous data flows, and modern JavaScript problem-solving.",
+    kind: "Role Certification",
+    issuedAt: "April 2025",
+    result: "Verified Role Track",
+    skills: ["React.js", "JavaScript (ES6+)", "TypeScript", "React Context"],
   },
   {
     title: "MERN Full Stack Development",
     issuer: "Ducat Education",
+    issuerUrl: "https://www.ducatindia.com",
     description:
-      "Comprehensive full-stack engineering program covering React.js, Node.js, Express.js, and MongoDB across end-to-end web application builds.",
-    kind: "Certificate",
+      "End-to-end full-stack engineering certification covering React.js interfaces, Node.js & Express REST APIs, authentication flows, and MongoDB schema design.",
+    kind: "Full-Stack Certificate",
     issuedAt: "August 2024",
+    result: "Full-Stack Track",
     credentialId: "3112022884306590",
     proofUrl:
       "https://www.linkedin.com/feed/update/urn:li:activity:7169335298798157824/",
@@ -41,9 +48,10 @@ export const certificationsData: CertificationData[] = [
   {
     title: "Digital Productivity with AI",
     issuer: "Passport to Earning (P2E) Skills",
+    issuerUrl: "https://www.generationunlimited.org/passport-to-earning",
     description:
-      "Applied AI productivity certification focused on modern digital workflows and faster day-to-day execution.",
-    kind: "Certificate",
+      "Applied AI productivity credential focused on AI-assisted engineering workflows, structured research automation, and rapid day-to-day execution.",
+    kind: "Verified Certificate",
     issuedAt: "June 2025",
     result: "Score: 85%",
     proofUrl:
@@ -51,6 +59,6 @@ export const certificationsData: CertificationData[] = [
     imageSrc: "/images/certifications/digital-productivity-ai.webp",
     imageAlt:
       "Passport to Earning Digital Productivity with AI certificate for Ishwar Sahani",
-    skills: ["AI Productivity", "Workflow Automation", "Applied AI"],
+    skills: ["AI Workflows", "Automation", "Applied AI"],
   },
 ];
