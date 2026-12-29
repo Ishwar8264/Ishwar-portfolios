@@ -1,7 +1,7 @@
 # Portfolio 2027 Upgrade Blueprint — Clean UI, SEO & GEO Master Doc
 
 **Project:** `Ishwar-portfolios` (Next.js 16 Static Export · React 19 · TypeScript · Tailwind CSS v4)  
-**Target Positioning (2027):** **Frontend Software Engineer** (~2 Years Production Experience · Next.js, React, TypeScript, Tailwind CSS, Zustand)  
+**Target Positioning (2027):** **Software Engineer** (~2 Years Production Experience · Next.js, React, TypeScript, Tailwind CSS, Zustand)  
 **Audit Baseline:** Full codebase + [resume_ishwar_sahani.pdf](file:///Users/ishwar/docs/repos/Ishwar-portfolios/public/resume/resume_ishwar_sahani.pdf) (updated Dec 30, 2026)
 
 ---
@@ -34,7 +34,7 @@ flowchart LR
 | :--- | :--- | :--- | :--- |
 | **Current Employer** | **Riverhead Software Pvt. Ltd.** (`Aug 2025 – Present`), building **Klakar** & **DiziVizi** | [experience.ts](file:///Users/ishwar/docs/repos/Ishwar-portfolios/content/experience.ts#L6-L56) lists *Klakar* and *Dizivizi* as separate employers; [motion-demo.client.tsx](file:///Users/ishwar/docs/repos/Ishwar-portfolios/components/home/motion-demo.client.tsx#L7-L10) hardcodes *RiverHead Software* in Hero | Make **Riverhead Software Pvt. Ltd.** the primary current employer in `content/experience.ts` & JSON-LD `worksFor`, with **Klakar** and **DiziVizi** as product tracks under it |
 | **Previous Employer** | **Recon Aesthetics Private Limited** — *Front End Developer* (`Feb 2025 – Aug 2025`, Gurgaon) | **Completely missing** from [experience.ts](file:///Users/ishwar/docs/repos/Ishwar-portfolios/content/experience.ts), [llms.txt](file:///Users/ishwar/docs/repos/Ishwar-portfolios/public/llms.txt), and JSON-LD | Add **Recon Aesthetics Pvt. Ltd.** (`Feb 2025 – Aug 2025`) to `content/experience.ts` |
-| **Primary Role Title** | **Frontend Software Engineer** (~2 years experience) | Mixes `"Frontend Developer"` ([profile.ts](file:///Users/ishwar/docs/repos/Ishwar-portfolios/content/profile.ts#L5)), `"Frontend Engineer"` ([seo.ts](file:///Users/ishwar/docs/repos/Ishwar-portfolios/lib/seo.ts#L14)), and `"Software Engineer, Frontend"` | Standardize headline title to **Frontend Software Engineer** across `profile.ts`, `seo.ts`, JSON-LD, and `llms.txt` |
+| **Primary Role Title** | **Software Engineer** (~2 years experience) | Mixes `"Frontend Developer"` ([profile.ts](file:///Users/ishwar/docs/repos/Ishwar-portfolios/content/profile.ts#L5)), `"Frontend Engineer"` ([seo.ts](file:///Users/ishwar/docs/repos/Ishwar-portfolios/lib/seo.ts#L14)), and `"Software Engineer, Frontend"` | Standardize headline title to **Software Engineer** across `profile.ts`, `seo.ts`, JSON-LD, and `llms.txt` |
 | **Flagship Projects** | **Klakar** (`Aug '25 – Present`) & **DiziVizi** (`Apr '26 – Present`, Next.js + TS + Maps) | **DiziVizi is missing** from [projects.ts](file:///Users/ishwar/docs/repos/Ishwar-portfolios/content/projects.ts#L3), while basic `Todos App` & PHP `MQUAD` sit on the main grid | Put **Klakar** & **DiziVizi** at #1 and #2 as Flagship Case Studies; move older/beginner builds to an archive list or remove `Todos App` |
 | **Core Stack Focus** | `Zustand`, `Redux Toolkit`, `MobX`, `shadcn/ui`, `Radix UI`, Auth/RBAC, Swagger/Postman | [skills.ts](file:///Users/ishwar/docs/repos/Ishwar-portfolios/content/skills.ts#L11-L30) puts `"MERN Stack"` and `"PERN Stack"` first and omits `Zustand`, `Redux Toolkit`, `shadcn/ui`, `Radix UI`, `RBAC` | Reorder `content/skills.ts` around modern Frontend Engineering, State Management, UI Systems, and Auth/Performance |
 | **Certifications** | **HackerRank Frontend Developer (React)** (`Apr '25`), Ducat MERN, Anthropic AI Fluency (`Mar '26`) | Missing **HackerRank React** in [certifications.ts](file:///Users/ishwar/docs/repos/Ishwar-portfolios/content/certifications.ts); highlights non-technical *LinkedIn Profile Optimization* | Add **HackerRank Frontend Developer (React)** at the top; remove or demote non-engineering filler cards |
@@ -99,10 +99,10 @@ flowchart TD
 - **2027 Clean Upgrade:**
   1. **Keep only 1 ambient background:** Keep a subtle CSS radial/grid mask (or ultra-low-opacity static grid) and remove `FlickeringGrid` canvas + double `LightRays` to cut main-thread CPU/battery drain and boost Core Web Vitals (INP/LCP).
   2. **4-Part Left Column Only:**
-     - **Availability Badge:** `● Open to Frontend Software Engineer Roles · Gurugram / Hybrid / Remote`
+     - **Availability Badge:** `● Open to Software Engineer Roles · Gurugram / Hybrid / Remote`
      - **Sharp Headline (`<h1>`) + 2-Line Pitch:**
        > **Ishwar Sahani**  
-       > *Frontend Software Engineer building scalable Next.js, React & TypeScript products.*
+       > *Software Engineer building scalable Next.js, React & TypeScript products.*
      - **True CTA Hierarchy (1 Primary, 1 Secondary, Quick Socials):**
        - Primary solid theme-aware button: `View Case Studies` (`#projects`)
        - Secondary clean outline button: `Download Resume`
@@ -121,7 +121,7 @@ flowchart TD
 - **2027 Clean Upgrade:**
   - Switch to a clean **single-column or asymmetric `240px date/company rail + wide content card` timeline** with generous reading width.
   - Structure entries accurately per your 2027 resume:
-    1. **Riverhead Software Pvt. Ltd.** — *Frontend Software Engineer* (`Aug 2025 – Present · Gurugram`)
+    1. **Riverhead Software Pvt. Ltd.** — *Software Engineer* (`Aug 2025 – Present · Gurugram`)
        - Nested product pills/tabs or sub-cards for **Klakar** (Artist network: profiles, events, jobs, AI workflows, RBAC/protected routes) and **DiziVizi** (Map-based location video discovery, search & filtering, Next.js + TypeScript).
     2. **Recon Aesthetics Pvt. Ltd.** — *Front End Developer* (`Feb 2025 – Aug 2025 · Gurgaon`)
        - Pixel-perfect Figma-to-React/Next.js component architecture, REST API integration, QA/UX iteration, and browser performance optimization.
@@ -199,7 +199,7 @@ flowchart TD
 - **2027 Clean Upgrade:**
   - Add a **1-click "Copy Email" button** (`ishwar.sahani119@gmail.com` → `Copied ✓`) right beside `Send Email`, `LinkedIn`, and `WhatsApp`.
   - Add a clean, minimal **`<Footer />` Server Component**:
-    - Copyright `© 2027 Ishwar Sahani · Frontend Software Engineer (Gurugram, India)`
+    - Copyright `© 2027 Ishwar Sahani · Software Engineer (Gurugram, India)`
     - Quick links: `Case Studies`, `Resume PDF`, `GitHub`, `LinkedIn`, `/sitemap.xml`, and `/llms.txt` (explicitly discoverable for AI agents).
 
 ---
@@ -211,7 +211,7 @@ flowchart TD
 
 ### 5.1 Fix Broken Social / OpenGraph Image Aspect Ratio
 - **Bug in [lib/seo.ts](file:///Users/ishwar/docs/repos/Ishwar-portfolios/lib/seo.ts#L29-L34) & [app/layout.tsx](file:///Users/ishwar/docs/repos/Ishwar-portfolios/app/layout.tsx#L54-L76):** `openGraph.images` and `twitter.images` (`summary_large_image`) use `/images/profile/img-2.jpeg` with vertical portrait dimensions **`899 × 1599`**. LinkedIn, WhatsApp, X, and Slack crop `summary_large_image` cards to **`1.91:1` (`1200 × 630`)**, slicing off the top/bottom of your portrait!
-- **Fix:** Add a dedicated **`1200 × 630` landscape OpenGraph card** (via `app/opengraph-image.tsx` with `export const dynamic = "force-static"` or `/public/og-banner-2027.png`) showing your portrait on the right and **"Ishwar Sahani — Frontend Software Engineer | Next.js • React • TypeScript"** on the left.
+- **Fix:** Add a dedicated **`1200 × 630` landscape OpenGraph card** (via `app/opengraph-image.tsx` with `export const dynamic = "force-static"` or `/public/og-banner-2027.png`) showing your portrait on the right and **"Ishwar Sahani — Software Engineer | Next.js • React • TypeScript"** on the left.
 
 ### 5.2 Add Indexable Static Case Study Routes (`/projects/[slug]`)
 - **Gap:** `sitemap.xml` currently has only **1 HTML page (`/`)**. Single-page `#hash` links cannot rank independently for technical queries.
@@ -229,7 +229,7 @@ flowchart TD
 
 ### 5.5 Stop Meta Keyword Stuffing ([lib/seo.ts](file:///Users/ishwar/docs/repos/Ishwar-portfolios/lib/seo.ts#L42-L96))
 - **Gap:** `siteConfig.keywords` packs **47 near-duplicate keyword permutations** (`Frontend Developer Gurgaon`, `Front End Developer Gurgaon`, `Frontend Engineer Gurgaon`...). Google ignores `<meta name="keywords">`, while spam heuristics flag 40+ repetitive city/title lists.
-- **Fix:** Trim `siteConfig.keywords` to **8–10 clean brand/role identifiers** and weave natural location/stack phrases (`Gurugram / Gurgaon`, `Next.js App Router`, `Frontend Software Engineer`) into real visible section headings and case study copy.
+- **Fix:** Trim `siteConfig.keywords` to **8–10 clean brand/role identifiers** and weave natural location/stack phrases (`Gurugram / Gurgaon`, `Next.js App Router`, `Software Engineer`) into real visible section headings and case study copy.
 
 ### 5.6 Add `lastModified` to `app/sitemap.ts`
 - Include `lastModified: new Date()` (or content update ISO date) on `/` and `/projects/[slug]` entries in [app/sitemap.ts](file:///Users/ishwar/docs/repos/Ishwar-portfolios/app/sitemap.ts), and remove the PDF from XML page entries if you want cleaner HTML crawl focus (or keep PDF with accurate `lastModified`).
@@ -253,7 +253,7 @@ flowchart TD
 
 ## 7. Phased Execution Roadmap
 
-- [ ] **Phase 1 — Data & Resume 100% Sync:** Update `content/profile.ts`, `content/experience.ts` (Riverhead Software + Recon Aesthetics), `content/projects.ts` (add DiziVizi, retire Todos), `content/skills.ts` (Zustand, Redux Toolkit, shadcn/ui, RBAC), and `content/certifications.ts` (add HackerRank React).
-- [ ] **Phase 2 — 2027 Clean UI Declutter & Layout Reorder:** Declutter Hero (remove duplicate summary, marquee, `MotionDemo`, and excess shimmer/canvas effects), reorder `app/page.tsx` so Experience & Projects come right after Hero, refactor `CertificationsSection` into Server + Client Dialog island, unify GitHub Bento card, add `"Copy Email"` button, and add `<Footer />`.
+- [x] **Phase 1 — Data & Resume 100% Sync:** Update `content/profile.ts`, `content/experience.ts` (Riverhead Software + Recon Aesthetics), `content/projects.ts` (add DiziVizi, retire Todos), `content/skills.ts` (Zustand, Redux Toolkit, shadcn/ui, RBAC), and `content/certifications.ts` (add HackerRank React).
+- [x] **Phase 2 — 2027 Clean UI Declutter & Layout Reorder:** Declutter Hero (remove duplicate summary, marquee, `MotionDemo`, and excess shimmer/canvas effects), reorder `app/page.tsx` so Experience & Projects come right after Hero, refactor `CertificationsSection` into Server + Client Dialog island, unify GitHub Bento card, add `"Copy Email"` button, and add `<Footer />`.
 - [ ] **Phase 3 — Technical SEO & GEO 2027 Upgrade:** Build `1200×630` OpenGraph card, fix JSON-LD (`email`, `worksFor`, `dateModified`, `alumniOf`, `hasCredential`), convert `llms.txt` & `llms-full.txt` to auto-generated static Route Handlers, trim stuffed keywords, and pre-snapshot GitHub data at build time.
 - [ ] **Phase 4 — Static Case Study Pages & Repo Cleanup:** Add `app/projects/[slug]/page.tsx` for **Klakar** & **DiziVizi**, register them in `app/sitemap.ts`, remove the 6 dead UI files + unused JPEGs + stale `next.config.ts` patterns, and verify `pnpm lint && pnpm build`.

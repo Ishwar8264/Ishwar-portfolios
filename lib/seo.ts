@@ -11,13 +11,13 @@ export const siteConfig = {
   shortName: "Ishwar",
   /** Concise identity, frontend role, and location for search results. */
   title:
-    "Ishwar Sahani | Frontend Engineer in Gurgaon",
+    "Ishwar Sahani | Software Engineer in Gurugram",
   /**
    * Meta description — 150-160 chars. Front-loaded with the primary
    * entity + role + location so snippets read cleanly on Google.
    */
   description:
-    "Ishwar Sahani, Frontend Developer in Gurugram (Gurgaon), building React, Next.js and TypeScript products. Open to frontend engineer and software engineer roles.",
+    "Ishwar Sahani, Software Engineer in Gurugram (Gurgaon), building Next.js, React, and TypeScript products. Open to full-time Software Engineer roles.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://ishwar8264.github.io",
   locale: "en_IN",
   /** Canonical locale code used in hreflang / OG `locale`. */
@@ -33,7 +33,7 @@ export const siteConfig = {
     path: "/images/profile/img-2.jpeg",
     width: 899,
     height: 1599,
-    alt: "Portrait of Ishwar Sahani, Frontend Developer in Gurugram, India",
+    alt: "Portrait of Ishwar Sahani, Software Engineer in Gurugram, India",
   },
   logo: {
     path: "/icon-512.png",

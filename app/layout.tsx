@@ -146,7 +146,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-IN" data-theme="light" suppressHydrationWarning>
+    <html
+      lang="en-IN"
+      data-theme="light"
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable}`}
+    >
       <head>
         <ThemeScript />
         <noscript>
@@ -155,7 +160,8 @@ export default function RootLayout({
         </noscript>
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        suppressHydrationWarning
+        className="font-sans antialiased"
       >
         <a
           href="#main-content"

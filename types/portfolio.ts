@@ -1,10 +1,17 @@
 export type ProfileData = {
   name: string;
+  alternateName: string;
   role: string;
+  experienceYears: string;
+  availability: string;
   location: string;
   education: string;
+  educationInstitution: string;
+  educationPeriod: string;
   tagline: string;
+  heroPitch: string;
   summary: string;
+  aboutParagraphs: string[];
   focus: string[];
   primaryStack: string;
   specialty: string;
@@ -20,22 +27,46 @@ export type ContactData = {
 
 export type SkillGroup = {
   title: string;
+  description?: string;
   items: string[];
 };
 
+export type ProjectCaseStudy = {
+  overview: string;
+  challenge: string;
+  architecture: string[];
+  impact: string[];
+};
+
 export type ProjectData = {
+  slug: string;
+  tier: "flagship" | "client";
   title: string;
+  subtitle: string;
+  role: string;
+  period: string;
+  company?: string;
   description: string;
+  highlights: string[];
   stack: string[];
   liveUrl: string;
   imageSrc: string;
   imageAlt: string;
   repoUrl?: string;
   status: string;
+  caseStudy?: ProjectCaseStudy;
+};
+
+export type ExperienceProductTrack = {
+  name: string;
+  url?: string;
+  period: string;
+  tagline: string;
+  highlights: string[];
+  stack: string[];
 };
 
 export type ExperienceData = {
-  /** Employment entry; defaults to a job when omitted. */
   kind?: "job";
   company: string;
   companyUrl?: string;
@@ -48,6 +79,7 @@ export type ExperienceData = {
   summary?: string;
   focusAreas?: string[];
   highlights: string[];
+  productTracks?: ExperienceProductTrack[];
 };
 
 export type CertificationData = {

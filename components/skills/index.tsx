@@ -1,90 +1,82 @@
-import { AnimatedShinyText } from "@/components/ui/animated-shiny-text";
+import { Code2, Gauge, Layers, Palette, ShieldCheck } from "lucide-react";
+
 import { BlurFade } from "@/components/ui/blur-fade";
-import { MagicCard } from "@/components/ui/magic-card";
-import { Marquee } from "@/components/ui/marquee";
-import SectionBackground from "@/components/ui/section-background.client";
 import type { SkillGroup } from "@/types/portfolio";
 
 type SkillsSectionProps = {
   groups: SkillGroup[];
 };
 
-export default function SkillsSection({ groups }: SkillsSectionProps) {
-  const marqueeItems = Array.from(
-    new Set(groups.flatMap((group) => group.items)),
-  );
+const GROUP_ICONS = [Code2, Layers, Palette, ShieldCheck, Gauge] as const;
 
+export default function SkillsSection({ groups }: SkillsSectionProps) {
   return (
     <section
       id="skills"
-      className="relative isolate overflow-hidden border-t border-border py-20"
+      className="relative isolate border-b border-border/70 py-12 sm:py-14"
     >
-      <SectionBackground tone="teal" pattern="dot" />
-
-      <div className="relative z-10 mx-auto w-[min(1200px,95%)]">
-        <BlurFade inView delay={0.04} className="mb-8 space-y-3">
-          <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
-            <AnimatedShinyText className="text-xs uppercase tracking-[0.2em]">
-              Skills
-            </AnimatedShinyText>
+      <div className="mx-auto w-[min(1200px,94%)]">
+        <BlurFade inView delay={0.03} className="mb-8 max-w-3xl space-y-2.5">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+            Engineering Stack
           </p>
-          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            Frontend development skills for modern websites and web apps.
+          <h2 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            Modern frontend architecture, state management, and production tooling.
           </h2>
-          <p className="max-w-3xl text-sm leading-6 text-muted-foreground sm:text-base">
-            Focused on Next.js, React.js, JavaScript, responsive design,
-            Tailwind CSS, and API integration for fast, user-friendly frontend
-            experiences.
+          <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+            Organized around how I build real applications — strict TypeScript,
+            accessible UI primitives, predictable client state, secure API
+            workflows, and measurable web performance.
           </p>
         </BlurFade>
 
-        <BlurFade
-          inView
-          delay={0.08}
-          className="mb-5 rounded-2xl border border-border/70 bg-card/55 p-1.5"
-        >
-          <Marquee
-            pauseOnHover
-            repeat={3}
-            className="[--duration:28s] [--gap:0.65rem] p-1"
-          >
-            {marqueeItems.map((item) => (
-              <span
-                key={`ticker-${item}`}
-                className="rounded-full border border-border/65 bg-background/78 px-3 py-1 text-[11px] font-medium text-muted-foreground"
-              >
-                {item}
-              </span>
-            ))}
-          </Marquee>
-        </BlurFade>
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {groups.map((group, index) => {
+            const Icon = GROUP_ICONS[index % GROUP_ICONS.length];
+            const isWideLast =
+              groups.length === 5 && index === 4
+                ? "md:col-span-2 lg:col-span-1"
+                : "";
 
-        <div className="grid gap-4 md:grid-cols-2">
-          {groups.map((group, index) => (
-            <BlurFade key={group.title} inView delay={0.1 + index * 0.05}>
-              <MagicCard
-                className="rounded-3xl border border-border/75 bg-card/65 p-5"
-                gradientFrom={index % 2 === 0 ? "#0ea5e9" : "#f59e0b"}
-                gradientTo={index % 2 === 0 ? "#14b8a6" : "#ec4899"}
-                gradientOpacity={0.18}
-                gradientSize={220}
+            return (
+              <BlurFade
+                key={group.title}
+                inView
+                delay={0.05 + index * 0.04}
+                className={isWideLast}
               >
-                <article>
-                  <h3 className="text-lg font-semibold">{group.title}</h3>
-                  <div className="mt-4 flex flex-wrap gap-2">
+                <article className="flex h-full flex-col justify-between rounded-3xl border border-border/80 bg-card/80 p-6 transition-colors hover:border-border">
+                  <div>
+                    <div className="flex items-center gap-2.5">
+                      <span className="inline-flex size-9 items-center justify-center rounded-xl border border-border/75 bg-background text-foreground">
+                        <Icon className="size-4" />
+                      </span>
+                      <h3 className="text-base font-semibold tracking-tight text-foreground">
+                        {group.title}
+                      </h3>
+                    </div>
+
+                    {group.description ? (
+                      <p className="mt-2.5 text-xs leading-relaxed text-muted-foreground">
+                        {group.description}
+                      </p>
+                    ) : null}
+                  </div>
+
+                  <div className="mt-5 flex flex-wrap gap-2">
                     {group.items.map((item) => (
                       <span
                         key={item}
-                        className="rounded-full border border-border/70 bg-background/80 px-3 py-1 text-xs font-medium text-muted-foreground"
+                        className="rounded-full border border-border/75 bg-background/85 px-3 py-1 text-xs font-medium text-foreground/85"
                       >
                         {item}
                       </span>
                     ))}
                   </div>
                 </article>
-              </MagicCard>
-            </BlurFade>
-          ))}
+              </BlurFade>
+            );
+          })}
         </div>
       </div>
     </section>

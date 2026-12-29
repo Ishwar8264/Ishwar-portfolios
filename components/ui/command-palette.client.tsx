@@ -23,12 +23,14 @@ import {
   CornerDownLeft,
   ArrowUp,
   ArrowDown,
+  Copy,
+  Check,
   X,
 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 
-import { GithubIcon } from "@/components/ui/brand-icons";
-
+import { GithubIcon, LinkedinIcon } from "@/components/ui/brand-icons";
 import { cn } from "@/lib/utils";
 import { navbarConfig } from "@/content/navigation";
 import { contactData, resumeHref } from "@/content/profile";
@@ -37,8 +39,9 @@ type PaletteItem = {
   id: string;
   label: string;
   hint?: string;
-  group: "Navigate" | "Quick Links" | "Connect";
-  href: string;
+  group: "Navigate" | "Quick Actions" | "Connect";
+  href?: string;
+  action?: "copy-email";
   external?: boolean;
   download?: boolean;
   icon: ComponentType<{ className?: string }>;
@@ -49,90 +52,99 @@ const ALL_ITEMS: PaletteItem[] = [
   {
     id: "nav-home",
     label: "Home",
-    hint: "Hero section",
+    hint: "Overview & availability",
     group: "Navigate",
     href: "#home",
     icon: Home,
     keywords: ["top", "hero", "start", "intro"],
   },
   {
-    id: "nav-about",
-    label: "About",
-    hint: "Profile & GitHub live stats",
-    group: "Navigate",
-    href: "#about",
-    icon: User,
-    keywords: ["bio", "profile", "story", "who"],
-  },
-  {
     id: "nav-experience",
     label: "Experience",
-    hint: "Professional work timeline",
+    hint: "Riverhead Software & Recon Aesthetics",
     group: "Navigate",
     href: "#experience",
     icon: BriefcaseBusiness,
-    keywords: ["work", "job", "employment", "career"],
-  },
-  {
-    id: "nav-certifications",
-    label: "Certifications",
-    hint: "Verified credentials",
-    group: "Navigate",
-    href: "#certifications",
-    icon: Award,
-    keywords: ["certs", "credentials", "courses"],
-  },
-  {
-    id: "nav-skills",
-    label: "Skills",
-    hint: "Tech stack & tools",
-    group: "Navigate",
-    href: "#skills",
-    icon: Wrench,
-    keywords: ["tech", "stack", "tools", "languages"],
+    keywords: ["work", "job", "employment", "career", "riverhead", "recon"],
   },
   {
     id: "nav-projects",
-    label: "Projects",
-    hint: "Featured frontend builds",
+    label: "Projects & Case Studies",
+    hint: "Klakar, DiziVizi, Sandhee & Learning Network",
     group: "Navigate",
     href: "#projects",
     icon: FolderGit2,
-    keywords: ["work", "portfolio", "apps", "sites"],
+    keywords: ["work", "portfolio", "apps", "klakar", "dizivizi", "case study"],
+  },
+  {
+    id: "nav-skills",
+    label: "Engineering Stack & Skills",
+    hint: "Next.js, TypeScript, Zustand, shadcn/ui, RBAC",
+    group: "Navigate",
+    href: "#skills",
+    icon: Wrench,
+    keywords: ["tech", "stack", "tools", "zustand", "react", "nextjs"],
+  },
+  {
+    id: "nav-about",
+    label: "About & Education",
+    hint: "Engineering background & B.Tech CSE",
+    group: "Navigate",
+    href: "#about",
+    icon: User,
+    keywords: ["bio", "profile", "story", "education", "college"],
   },
   {
     id: "nav-github",
     label: "GitHub Activity",
-    hint: "Live coding stats & repos",
+    hint: "Live repositories & language breakdown",
     group: "Navigate",
     href: "#github",
     icon: GithubIcon,
     keywords: ["code", "repos", "commits", "stats"],
   },
   {
+    id: "nav-certifications",
+    label: "Certifications",
+    hint: "HackerRank React, Anthropic AI & Ducat MERN",
+    group: "Navigate",
+    href: "#certifications",
+    icon: Award,
+    keywords: ["certs", "credentials", "hackerrank", "anthropic"],
+  },
+  {
     id: "nav-contact",
     label: "Contact",
-    hint: "Start a conversation",
+    hint: "Direct email, LinkedIn & WhatsApp",
     group: "Navigate",
     href: "#contact",
     icon: Mail,
     keywords: ["email", "whatsapp", "hire", "reach"],
   },
   {
+    id: "quick-copy-email",
+    label: "Copy Email Address",
+    hint: contactData.email,
+    group: "Quick Actions",
+    action: "copy-email",
+    icon: Copy,
+    keywords: ["copy", "email", "clipboard", "gmail"],
+  },
+  {
     id: "quick-resume",
     label: "Download Resume",
-    hint: "PDF · 1 page",
-    group: "Quick Links",
+    hint: "PDF · Updated for 2027",
+    group: "Quick Actions",
     href: resumeHref,
     download: true,
     icon: FileDown,
-    keywords: ["cv", "pdf", "download"],
+    keywords: ["cv", "pdf", "download", "resume"],
   },
   {
     id: "quick-github",
     label: "Open GitHub Profile",
-    hint: "External · github.com",
-    group: "Quick Links",
+    hint: "github.com/Ishwar8264",
+    group: "Quick Actions",
     href: contactData.github,
     external: true,
     icon: GithubIcon,
@@ -141,19 +153,21 @@ const ALL_ITEMS: PaletteItem[] = [
   {
     id: "quick-linkedin",
     label: "Open LinkedIn Profile",
-    hint: "External · linkedin.com",
-    group: "Quick Links",
+    hint: "linkedin.com/in/ishwarsahani",
+    group: "Quick Actions",
     href: contactData.linkedin,
     external: true,
-    icon: User,
-    keywords: ["professional", "network"],
+    icon: LinkedinIcon,
+    keywords: ["professional", "network", "linkedin"],
   },
   {
     id: "connect-email",
-    label: "Email Ishwar",
+    label: "Send an Email",
     hint: contactData.email,
     group: "Connect",
-    href: `mailto:${contactData.email}?subject=Frontend%20Project%20Inquiry%20%E2%80%94%20from%20your%20portfolio`,
+    href: `mailto:${contactData.email}?subject=${encodeURIComponent(
+      "Software Engineer Opportunity — from your portfolio",
+    )}`,
     icon: Mail,
     keywords: ["contact", "send", "message"],
   },
@@ -162,13 +176,13 @@ const ALL_ITEMS: PaletteItem[] = [
         {
           id: "connect-whatsapp",
           label: "Chat on WhatsApp",
-          hint: "Fastest reply",
+          hint: "+91 82648 82518",
           group: "Connect" as const,
           href: `https://wa.me/${contactData.whatsapp.replace(
             /[^\d]/g,
             "",
           )}?text=${encodeURIComponent(
-            "Hi Ishwar, I saw your portfolio and would like to discuss a frontend project.",
+            "Hi Ishwar, I saw your portfolio and would like to discuss a full-time Software Engineer opportunity.",
           )}`,
           external: true,
           icon: MessageCircle,
@@ -178,7 +192,11 @@ const ALL_ITEMS: PaletteItem[] = [
     : []),
 ];
 
-const GROUP_ORDER: PaletteItem["group"][] = ["Navigate", "Quick Links", "Connect"];
+const GROUP_ORDER: PaletteItem["group"][] = [
+  "Navigate",
+  "Quick Actions",
+  "Connect",
+];
 
 function scrollToSection(href: string) {
   if (!href.startsWith("#")) {
@@ -196,11 +214,12 @@ export default function CommandPalette() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
   const shouldReduceMotion = useReducedMotion();
 
-  // Global Cmd/Ctrl + K shortcut
   useEffect(() => {
     const onKeyDown = (e: globalThis.KeyboardEvent) => {
       const isModK = (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k";
@@ -217,7 +236,6 @@ export default function CommandPalette() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
-  // Focus input + lock scroll when opened; reset query when closed.
   useEffect(() => {
     if (open) {
       const t = setTimeout(() => inputRef.current?.focus(), 30);
@@ -228,10 +246,10 @@ export default function CommandPalette() {
       };
     }
     document.body.style.overflow = "";
-    // Clear query on close — safe to do in a microtask to avoid render cascades.
     const t = setTimeout(() => {
       setQuery("");
       setActiveIndex(0);
+      setCopiedId(null);
     }, 0);
     return () => clearTimeout(t);
   }, [open]);
@@ -252,10 +270,11 @@ export default function CommandPalette() {
     });
   }, [query]);
 
-  // Clamp activeIndex to the available range — done lazily via Math.min in handlers.
-  const safeActiveIndex = Math.min(activeIndex, Math.max(filteredItems.length - 1, 0));
+  const safeActiveIndex = Math.min(
+    activeIndex,
+    Math.max(filteredItems.length - 1, 0),
+  );
 
-  // Scroll active item into view
   useEffect(() => {
     if (!open || !listRef.current) return;
     const activeEl = listRef.current.querySelector<HTMLElement>(
@@ -265,17 +284,32 @@ export default function CommandPalette() {
   }, [safeActiveIndex, open]);
 
   const handleSelect = useCallback((item: PaletteItem) => {
+    if (item.action === "copy-email") {
+      void navigator.clipboard.writeText(contactData.email).then(() => {
+        setCopiedId(item.id);
+        window.setTimeout(() => {
+          setCopiedId(null);
+          setOpen(false);
+        }, 700);
+      });
+      return;
+    }
+
+    if (!item.href) return;
+
     const isHash = item.href.startsWith("#");
     if (isHash) {
       const ok = scrollToSection(item.href);
       if (!ok) {
-        window.location.hash = item.href;
+        router.push(`/${item.href}`);
       }
+    } else if (item.download || item.href.startsWith("mailto:")) {
+      window.open(item.href, "_self");
     } else {
       window.open(item.href, "_blank", "noreferrer noopener");
     }
     setOpen(false);
-  }, []);
+  }, [router]);
 
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "ArrowDown") {
@@ -293,7 +327,6 @@ export default function CommandPalette() {
     }
   };
 
-  // Group filtered items for display
   const grouped = useMemo(() => {
     const map = new Map<PaletteItem["group"], PaletteItem[]>();
     for (const item of filteredItems) {
@@ -307,7 +340,6 @@ export default function CommandPalette() {
     }));
   }, [filteredItems]);
 
-  // Flatten with running index for keyboard nav
   const flatIndexMap = useMemo(() => {
     let counter = 0;
     const m = new Map<string, number>();
@@ -325,11 +357,11 @@ export default function CommandPalette() {
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Open command palette"
-        className="portfolio-cmd-trigger inline-flex h-9 items-center gap-2 rounded-full border border-border/70 bg-background/72 px-3 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+        className="inline-flex h-8 items-center gap-2 rounded-full border border-border/75 bg-card/75 px-3 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
       >
         <Search className="size-3.5" />
         <span className="hidden sm:inline">Search</span>
-        <kbd className="hidden rounded border border-border/60 bg-background/85 px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground sm:inline">
+        <kbd className="hidden rounded border border-border/70 bg-background px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground sm:inline">
           ⌘K
         </kbd>
       </button>
@@ -337,14 +369,14 @@ export default function CommandPalette() {
       <AnimatePresence>
         {open ? (
           <motion.div
-            className="fixed inset-0 z-[80] flex items-start justify-center p-4 pt-[15vh] sm:pt-[18vh]"
+            className="fixed inset-0 z-[80] flex items-start justify-center p-4 pt-[14vh] sm:pt-[16vh]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: shouldReduceMotion ? 0 : 0.18 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.16 }}
           >
             <div
-              className="absolute inset-0 bg-slate-950/55 backdrop-blur-sm"
+              className="absolute inset-0 bg-slate-950/55 backdrop-blur-xs"
               onClick={() => setOpen(false)}
               aria-hidden
             />
@@ -352,13 +384,23 @@ export default function CommandPalette() {
               role="dialog"
               aria-modal="true"
               aria-label="Command palette"
-              className="relative z-10 w-full max-w-xl overflow-hidden rounded-2xl border border-border bg-card/95 shadow-2xl backdrop-blur-xl"
-              initial={shouldReduceMotion ? undefined : { opacity: 0, scale: 0.97, y: -8 }}
-              animate={shouldReduceMotion ? undefined : { opacity: 1, scale: 1, y: 0 }}
-              exit={shouldReduceMotion ? undefined : { opacity: 0, scale: 0.97, y: -8 }}
-              transition={{ duration: 0.18, ease: "easeOut" }}
+              className="relative z-10 w-full max-w-xl overflow-hidden rounded-2xl border border-border bg-card shadow-2xl"
+              initial={
+                shouldReduceMotion
+                  ? undefined
+                  : { opacity: 0, scale: 0.98, y: -6 }
+              }
+              animate={
+                shouldReduceMotion ? undefined : { opacity: 1, scale: 1, y: 0 }
+              }
+              exit={
+                shouldReduceMotion
+                  ? undefined
+                  : { opacity: 0, scale: 0.98, y: -6 }
+              }
+              transition={{ duration: 0.16, ease: "easeOut" }}
             >
-              <div className="flex items-center gap-2 border-b border-border/65 px-4">
+              <div className="flex items-center gap-2.5 border-b border-border/75 px-4">
                 <Search className="size-4 text-muted-foreground" />
                 <input
                   ref={inputRef}
@@ -369,7 +411,7 @@ export default function CommandPalette() {
                     setActiveIndex(0);
                   }}
                   onKeyDown={handleKeyDown}
-                  placeholder="Search sections, links, contact..."
+                  placeholder="Jump to section, copy email, download resume..."
                   className="h-12 flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground/70"
                   aria-label="Search command palette"
                   autoComplete="off"
@@ -378,7 +420,7 @@ export default function CommandPalette() {
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
-                  className="inline-flex size-7 items-center justify-center rounded-md border border-border/60 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                  className="inline-flex size-7 items-center justify-center rounded-md border border-border/70 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                   aria-label="Close command palette"
                 >
                   <X className="size-3.5" />
@@ -393,9 +435,11 @@ export default function CommandPalette() {
               >
                 {grouped.length === 0 ? (
                   <div className="px-4 py-8 text-center">
-                    <p className="text-sm font-medium text-foreground">No results found</p>
+                    <p className="text-sm font-medium text-foreground">
+                      No results found
+                    </p>
                     <p className="mt-1 text-xs text-muted-foreground">
-                      Try a different keyword — e.g. &quot;projects&quot;, &quot;resume&quot;, &quot;whatsapp&quot;.
+                      Try &quot;klakar&quot;, &quot;dizivizi&quot;, &quot;resume&quot;, or &quot;copy email&quot;.
                     </p>
                   </div>
                 ) : (
@@ -405,7 +449,8 @@ export default function CommandPalette() {
                         {group}
                       </p>
                       {items.map((item) => {
-                        const Icon = item.icon;
+                        const isCopied = copiedId === item.id;
+                        const Icon = isCopied ? Check : item.icon;
                         const idx = flatIndexMap.get(item.id) ?? 0;
                         const active = idx === safeActiveIndex;
                         return (
@@ -418,9 +463,9 @@ export default function CommandPalette() {
                             role="option"
                             aria-selected={active}
                             className={cn(
-                              "group/cmp flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2 text-left transition-colors",
+                              "flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2 text-left transition-colors",
                               active
-                                ? "bg-primary/10 text-foreground"
+                                ? "bg-muted text-foreground"
                                 : "text-foreground/85 hover:bg-muted/60",
                             )}
                           >
@@ -428,16 +473,20 @@ export default function CommandPalette() {
                               <span
                                 className={cn(
                                   "inline-flex size-8 items-center justify-center rounded-lg border transition-colors",
-                                  active
-                                    ? "border-primary/30 bg-primary/10 text-primary"
-                                    : "border-border/60 bg-background/60 text-muted-foreground",
+                                  isCopied
+                                    ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-500"
+                                    : active
+                                      ? "border-border bg-background text-foreground"
+                                      : "border-border/60 bg-background/60 text-muted-foreground",
                                 )}
                               >
                                 <Icon className="size-4" />
                               </span>
                               <div className="min-w-0">
                                 <p className="truncate text-sm font-medium">
-                                  {item.label}
+                                  {isCopied
+                                    ? "Copied email to clipboard!"
+                                    : item.label}
                                 </p>
                                 {item.hint ? (
                                   <p className="truncate text-[11px] text-muted-foreground">
@@ -447,7 +496,7 @@ export default function CommandPalette() {
                               </div>
                             </div>
                             {active ? (
-                              <CornerDownLeft className="size-3.5 shrink-0 text-primary/80" />
+                              <CornerDownLeft className="size-3.5 shrink-0 text-muted-foreground" />
                             ) : null}
                           </button>
                         );
@@ -457,25 +506,25 @@ export default function CommandPalette() {
                 )}
               </div>
 
-              <div className="flex items-center justify-between gap-3 border-t border-border/65 px-4 py-2.5 text-[10px] text-muted-foreground">
+              <div className="flex items-center justify-between gap-3 border-t border-border/75 px-4 py-2.5 text-[10px] text-muted-foreground">
                 <div className="flex items-center gap-3">
                   <span className="inline-flex items-center gap-1">
-                    <kbd className="inline-flex size-5 items-center justify-center rounded border border-border/60 bg-background/80">
+                    <kbd className="inline-flex size-5 items-center justify-center rounded border border-border/70 bg-background">
                       <ArrowUp className="size-3" />
                     </kbd>
-                    <kbd className="inline-flex size-5 items-center justify-center rounded border border-border/60 bg-background/80">
+                    <kbd className="inline-flex size-5 items-center justify-center rounded border border-border/70 bg-background">
                       <ArrowDown className="size-3" />
                     </kbd>
                     navigate
                   </span>
                   <span className="inline-flex items-center gap-1">
-                    <kbd className="inline-flex h-5 items-center justify-center rounded border border-border/60 bg-background/80 px-1.5 text-[10px] font-medium">
+                    <kbd className="inline-flex h-5 items-center justify-center rounded border border-border/70 bg-background px-1.5 text-[10px] font-medium">
                       ↵
                     </kbd>
                     select
                   </span>
                   <span className="inline-flex items-center gap-1">
-                    <kbd className="inline-flex h-5 items-center justify-center rounded border border-border/60 bg-background/80 px-1.5 text-[10px] font-medium">
+                    <kbd className="inline-flex h-5 items-center justify-center rounded border border-border/70 bg-background px-1.5 text-[10px] font-medium">
                       esc
                     </kbd>
                     close

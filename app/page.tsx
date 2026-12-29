@@ -2,12 +2,13 @@ import AboutSection from "@/components/about";
 import CertificationsSection from "@/components/certifications";
 import ContactSection from "@/components/contact";
 import ExperienceSection from "@/components/experience";
+import FooterSection from "@/components/footer";
 import HomeSection from "@/components/home";
 import ProjectsSection from "@/components/projects";
 import SkillsSection from "@/components/skills";
 import { certificationsData } from "@/content/certifications";
-import { profileData, contactData } from "@/content/profile";
 import { experienceData } from "@/content/experience";
+import { contactData, profileData } from "@/content/profile";
 import { featuredProjects } from "@/content/projects";
 import { skillGroups } from "@/content/skills";
 import { buildJsonLdGraph } from "@/lib/seo";
@@ -19,28 +20,35 @@ export default function Home() {
     <main className="bg-background text-foreground">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
       />
       {/*
-       * Screen-reader-only factual descriptor for AI crawlers that strip
-       * CSS but read semantic HTML (Perplexity, ChatGPT Browse, etc.).
-       * Keep this concise, fact-first, and free of marketing-speak.
+       * Screen-reader-only factual summary for AI crawlers and assistive tech.
+       * Synced 1:1 with the 2027 resume and structured data.
        */}
       <p className="sr-only">
-        Ishwar Sahani (also known as Ishwar Kumar) is a Frontend Developer
-        based in Gurugram, India, specializing in Next.js, React, Node.js,
-        TypeScript, and full-stack MERN and PERN development. He works
-        full-time as a Frontend Developer at Klakar (an artist network
-        startup) and previously at Dizivizi (a video-location platform).
-        Open to full-time frontend engineering opportunities.
+        Ishwar Sahani (also known as Ishwar Kumar) is a Software Engineer based
+        in Gurugram, Haryana, India, with nearly 2 years of production
+        experience building web applications using Next.js, React.js,
+        TypeScript, Tailwind CSS, and Zustand. He works full-time as a Software
+        Engineer at Riverhead Software Pvt. Ltd. building Klakar and DiziVizi,
+        and previously worked as a Front End Developer at Recon Aesthetics
+        Private Limited. He holds a B.Tech in Computer Science and Engineering
+        from All Saints&apos; College of Technology and is open to full-time
+        Software Engineer opportunities.
       </p>
+
+      {/* 2027 Proof-First Recruiter Flow */}
       <HomeSection profile={profileData} contact={contactData} />
-      <AboutSection profile={profileData} githubUrl={contactData.github} />
       <ExperienceSection experiences={experienceData} />
-      <CertificationsSection certifications={certificationsData} />
-      <SkillsSection groups={skillGroups} />
       <ProjectsSection projects={featuredProjects} />
+      <SkillsSection groups={skillGroups} />
+      <AboutSection profile={profileData} githubUrl={contactData.github} />
+      <CertificationsSection certifications={certificationsData} />
       <ContactSection contact={contactData} />
+      <FooterSection profile={profileData} contact={contactData} />
     </main>
   );
 }

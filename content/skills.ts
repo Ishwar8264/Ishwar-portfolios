@@ -1,87 +1,68 @@
 import type { SkillGroup } from "@/types/portfolio";
 
 /**
- * Skill groups surfaced on the public portfolio.
- *
- * Order matters for SEO/GEO: the most-searched technical stacks
- * (MERN, PERN, Next.js, Node.js) appear first so AI engines extract
- * them as the primary topics when summarizing this page.
+ * 2027 Engineering Stack — zero-duplication groups aligned with
+ * Ishwar's production Software Engineer profile.
  */
 export const skillGroups: SkillGroup[] = [
   {
-    title: "MERN Stack",
+    title: "Core Frontend",
+    description: "Modern React & Next.js application engineering with strict TypeScript.",
     items: [
-      "MongoDB",
-      "Express.js",
-      "React.js",
-      "Node.js",
-      "MERN Full Stack",
-    ],
-  },
-  {
-    title: "PERN Stack",
-    items: [
-      "PostgreSQL",
-      "Express.js",
-      "React.js",
-      "Node.js",
-      "PERN Full Stack",
-    ],
-  },
-  {
-    title: "Frontend (Next.js + React)",
-    items: [
-      "Next.js",
-      "React.js",
+      "Next.js (App Router)",
+      "React.js (React 19)",
       "TypeScript",
-      "JavaScript (ES2023+)",
+      "JavaScript (ES6+)",
       "HTML5",
       "CSS3",
-      "Tailwind CSS",
     ],
   },
   {
-    title: "Backend & API",
+    title: "State & Component Architecture",
+    description: "Predictable client state and scalable, reusable module design.",
     items: [
-      "Node.js",
-      "Express.js",
-      "REST API Design",
-      "API Integration",
-      "JWT Authentication",
-      "MongoDB",
-      "PostgreSQL",
+      "Zustand",
+      "Redux Toolkit",
+      "MobX",
+      "React Context API",
+      "Reusable UI Systems",
+      "Dynamic Form Workflows",
     ],
   },
   {
-    title: "UI & Styling",
+    title: "UI Systems, Styling & a11y",
+    description: "Accessible, theme-aware design systems translated cleanly from Figma.",
     items: [
-      "Tailwind CSS",
-      "Responsive Design",
-      "Mobile-First UI",
+      "Tailwind CSS v4",
+      "shadcn/ui",
+      "Radix UI / Base UI",
+      "Responsive Web Design",
+      "Accessibility (WCAG / a11y)",
       "Cross-Browser Compatibility",
-      "Accessibility (a11y)",
     ],
   },
   {
-    title: "Performance & SEO",
+    title: "APIs, Auth & Data Layer",
+    description: "Secure backend integration, auth guards, and full-stack data literacy.",
+    items: [
+      "REST API Integration",
+      "Auth & RBAC",
+      "Protected Routes",
+      "Axios & Fetch API",
+      "Node.js & Express",
+      "PostgreSQL & MongoDB",
+    ],
+  },
+  {
+    title: "Performance, SEO & Tooling",
+    description: "Production quality, search/AI discoverability, and daily workflow tools.",
     items: [
       "Core Web Vitals",
-      "Image Optimization",
-      "Code Splitting",
-      "SEO for SPAs",
-      "JSON-LD Structured Data",
-      "Sitemap & Robots.txt",
-    ],
-  },
-  {
-    title: "Dev Workflow",
-    items: [
-      "Git & GitHub",
-      "GitHub Actions CI/CD",
-      "Vercel & Netlify Deployment",
-      "pnpm & npm",
-      "Component Reusability",
-      "Clean Code",
+      "Technical SEO & JSON-LD",
+      "Git & GitHub Actions",
+      "Swagger UI & Postman",
+      "Chrome DevTools",
+      "Figma",
     ],
   },
 ];

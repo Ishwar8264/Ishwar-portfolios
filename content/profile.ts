@@ -2,26 +2,38 @@ import type { ContactData, ProfileData } from "@/types/portfolio";
 
 export const profileData: ProfileData = {
   name: "Ishwar Sahani",
-  role: "Frontend Developer",
-  location: "Gurugram, India",
-  education: "B.Tech in Computer Science Engineering",
+  alternateName: "Ishwar Kumar",
+  role: "Software Engineer",
+  experienceYears: "~2 Years",
+  availability: "Open to Full-Time Software Engineer Roles",
+  location: "Gurugram, Haryana, India",
+  education: "B.Tech in Computer Science & Engineering",
+  educationInstitution: "All Saints' College of Technology, Bhopal",
+  educationPeriod: "2023 — 2026",
   tagline:
-    "Frontend Developer building responsive React and Next.js products — open to full-time frontend engineering opportunities.",
+    "Software Engineer building fast, scalable Next.js, React & TypeScript applications.",
+  heroPitch:
+    "Nearly 2 years of production experience shipping startup web platforms (Klakar & DiziVizi) with Next.js App Router, React, TypeScript, Tailwind CSS, and Zustand — focused on reusable architecture, RBAC auth flows, and Core Web Vitals.",
   summary:
-    "I am Ishwar Sahani, a Frontend Developer based in Gurugram (Gurgaon), India. I currently build product interfaces at Klakar using Next.js, React.js, TypeScript, and Tailwind CSS. Previously, I worked on map-based video discovery and responsive video interfaces at Dizivizi. My experience includes API integration, reusable UI components, responsive design, and collaboration with product and backend teams. I hold a B.Tech in Computer Science Engineering and am open to full-time frontend engineering opportunities, including Frontend Engineer and Software Engineer roles focused on React and Next.js. I care about clean, maintainable code and accessible, reliable interfaces for real users.",
-  focus: [
-    "Next.js",
-    "React.js",
-    "TypeScript",
-    "JavaScript",
-    "HTML5",
-    "CSS3",
-    "Tailwind CSS",
-    "API Integration",
-    "Responsive Design",
+    "Ishwar Sahani is a Software Engineer based in Gurugram, Haryana, India, with nearly 2 years of experience building production-ready web applications using Next.js, React.js, TypeScript, Tailwind CSS, and Zustand. Currently at Riverhead Software Pvt. Ltd. engineering core product modules for Klakar and DiziVizi, and previously at Recon Aesthetics Pvt. Ltd.",
+  aboutParagraphs: [
+    "I'm a Software Engineer at Riverhead Software Pvt. Ltd. in Gurugram, where I build and scale user-facing web platforms across the complete product lifecycle — from early Figma specs to production releases.",
+    "Over the past two years across Riverhead Software and Recon Aesthetics, I've owned complex product surfaces on Klakar (artist portfolios, gigs, events, jobs, and AI-assisted workflows) and DiziVizi (interactive map-based location video discovery). My day-to-day work centers on reusable shadcn/ui + Tailwind component systems, predictable client state with Zustand and Redux Toolkit, protected routes with role-based access control (RBAC), and resilient REST API integrations.",
+    "I care deeply about the engineering details users actually feel: crisp keyboard accessibility, fast Core Web Vitals, SEO-first Server Component architecture, and clean TypeScript codebases that teams can ship in without friction.",
   ],
-  primaryStack: "Next.js, React.js, TypeScript",
-  specialty: "Next.js • React.js • Tailwind CSS",
+  focus: [
+    "Next.js App Router",
+    "React 19",
+    "TypeScript",
+    "Tailwind CSS v4",
+    "Zustand",
+    "shadcn/ui & Radix UI",
+    "Auth & RBAC",
+    "REST API Integration",
+    "Core Web Vitals & SEO",
+  ],
+  primaryStack: "Next.js • React • TypeScript • Zustand",
+  specialty: "Next.js • TypeScript • Tailwind CSS",
 };
 
 export const contactData: ContactData = {
