@@ -34,12 +34,13 @@ export default async function Home() {
         Ishwar Sahani (also known as Ishwar Kumar) is a Software Engineer based
         in Gurugram, Haryana, India, with nearly 2 years of production
         experience building web applications using Next.js, React.js,
-        TypeScript, Tailwind CSS, and Zustand. He works full-time as a Software
-        Engineer at Riverhead Software Pvt. Ltd. building Klakar and DiziVizi,
-        and previously worked as a Front End Developer at Recon Aesthetics
-        Private Limited. He holds a B.Tech in Computer Science and Engineering
-        from All Saints&apos; College of Technology and is open to full-time
-        Software Engineer opportunities.
+        TypeScript, Tailwind CSS, Zustand, Mapbox GL, and Better Auth. He works
+        full-time as a Software Engineer at Riverhead Software Pvt. Ltd.
+        building Klakar and DiziVizi, solo-architected the full-stack Nikharta
+        Roop booking and e-commerce platform, and previously worked at Recon
+        Aesthetics Private Limited. He holds a B.Tech in Computer Science and
+        Engineering from All Saints&apos; College of Technology and is open to
+        full-time Software Engineer opportunities.
       </p>
 
       {/* 2027 Proof-First Recruiter Flow */}

@@ -1,8 +1,11 @@
-import { featuredProjects } from "@/content/projects";
-import { absoluteUrl, getSiteUrl, siteConfig } from "@/lib/seo";
 import type { MetadataRoute } from "next";
 
+import { featuredProjects } from "@/content/projects";
+import { absoluteUrl, getSiteUrl, siteConfig } from "@/lib/seo";
+
 export const dynamic = "force-static";
+
+const LAST_MODIFIED = new Date("2026-12-30T00:00:00.000Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = getSiteUrl();
@@ -11,9 +14,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const logoUrl = absoluteUrl(siteConfig.logo.path);
   const resumeUrl = absoluteUrl("/resume/resume_ishwar_sahani.pdf");
 
+  const projectEntries: MetadataRoute.Sitemap = featuredProjects.map(
+    (project) => ({
+      url: absoluteUrl(`/projects/${project.slug}`),
+      lastModified: LAST_MODIFIED,
+      changeFrequency: "monthly",
+      priority: 0.9,
+      images: Array.from(
+        new Set([
+          absoluteUrl(project.imageSrc),
+          ...(project.gallery?.map((item) => absoluteUrl(item.src)) ?? []),
+        ]),
+      ),
+    }),
+  );
+
   return [
     {
       url: siteUrl,
+      lastModified: LAST_MODIFIED,
       changeFrequency: "weekly",
       priority: 1,
       images: Array.from(
@@ -27,9 +46,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ]),
       ),
     },
+    ...projectEntries,
     {
       url: resumeUrl,
-      changeFrequency: "yearly",
+      lastModified: LAST_MODIFIED,
+      changeFrequency: "monthly",
       priority: 0.8,
     },
   ];

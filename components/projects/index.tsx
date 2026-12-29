@@ -1,4 +1,7 @@
+import Link from "next/link";
+
 import {
+  ArrowRightStrokeIcon,
   CheckTickCircleContrastIcon,
   ExternalLinkSquareDuoStrokeIcon,
   GlobeIcon,
@@ -225,6 +228,14 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
                         slug={project.slug}
                         count={galleryItems.length}
                       />
+
+                      <Link
+                        href={`/projects/${project.slug}`}
+                        className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full border border-foreground/15 bg-background/85 px-3.5 text-xs font-semibold text-foreground/90 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)] transition-all duration-200 hover:-translate-y-px hover:border-purple-400/55 hover:bg-purple-500/[0.08] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:outline-none dark:border-white/16"
+                      >
+                        <span>Case Study</span>
+                        <ArrowRightStrokeIcon className="size-3.5 text-purple-500 dark:text-purple-400" />
+                      </Link>
 
                       <a
                         href={project.liveUrl}

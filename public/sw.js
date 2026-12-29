@@ -1,6 +1,6 @@
 const CACHE_PREFIX = "ishwar-portfolio";
-const SHELL_CACHE = `${CACHE_PREFIX}-shell-v1`;
-const RUNTIME_CACHE = `${CACHE_PREFIX}-runtime-v1`;
+const SHELL_CACHE = `${CACHE_PREFIX}-shell-v2`;
+const RUNTIME_CACHE = `${CACHE_PREFIX}-runtime-v2`;
 const APP_SHELL = [
   "/",
   "/offline.html",

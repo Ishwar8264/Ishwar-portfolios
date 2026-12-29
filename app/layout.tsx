@@ -51,15 +51,6 @@ export const metadata: Metadata = {
     firstName: "Ishwar",
     lastName: "Sahani",
     username: "Ishwar8264",
-    gender: "male",
-    images: [
-      {
-        url: absoluteUrl(siteConfig.profileImage.path),
-        width: siteConfig.profileImage.width,
-        height: siteConfig.profileImage.height,
-        alt: siteConfig.profileImage.alt,
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
@@ -67,14 +58,6 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     creator: "@Ishwar8264",
     site: "@Ishwar8264",
-    images: [
-      {
-        url: absoluteUrl(siteConfig.profileImage.path),
-        width: siteConfig.profileImage.width,
-        height: siteConfig.profileImage.height,
-        alt: siteConfig.profileImage.alt,
-      },
-    ],
   },
   robots: {
     index: true,
@@ -89,7 +72,8 @@ export const metadata: Metadata = {
     },
   },
   category: "technology",
-  classification: "Frontend Development, Web Development, Software Engineering",
+  classification:
+    "Software Engineering, Full-Stack Web Architecture, Next.js & TypeScript",
   manifest: "/manifest.webmanifest",
   formatDetection: {
     address: false,
