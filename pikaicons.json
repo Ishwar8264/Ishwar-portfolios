@@ -4,12 +4,20 @@
   "importAlias": "@/components/icons/pika",
   "variant": "contrast",
   "icons": {
+    "arrow-down-stroke": {
+      "name": "arrow-down",
+      "variant": "stroke"
+    },
     "arrow-right-contrast": {
       "name": "arrow-right",
       "variant": "contrast"
     },
     "arrow-right-stroke": {
       "name": "arrow-right",
+      "variant": "stroke"
+    },
+    "arrow-up-stroke": {
+      "name": "arrow-up",
       "variant": "stroke"
     },
     "award-medal-contrast": {
@@ -19,6 +27,10 @@
     "briefcase-job-contrast": {
       "name": "briefcase-job",
       "variant": "contrast"
+    },
+    "burger-menu-three-duo-stroke": {
+      "name": "burger-menu-three",
+      "variant": "duo-stroke"
     },
     "calendar-check-duo-stroke": {
       "name": "calendar-check",
@@ -100,6 +112,10 @@
       "name": "globe",
       "variant": "contrast"
     },
+    "home-default": {
+      "name": "home-default",
+      "variant": "contrast"
+    },
     "layer-three-contrast": {
       "name": "layer-three",
       "variant": "contrast"
@@ -124,6 +140,14 @@
       "name": "map-pin",
       "variant": "contrast"
     },
+    "moon": {
+      "name": "moon",
+      "variant": "contrast"
+    },
+    "multiple-cross-cancel-default-stroke": {
+      "name": "multiple-cross-cancel-default",
+      "variant": "stroke"
+    },
     "phone": {
       "name": "phone",
       "variant": "contrast"
@@ -140,6 +164,10 @@
       "name": "rocket-ship",
       "variant": "duo-solid"
     },
+    "search-default": {
+      "name": "search-default",
+      "variant": "contrast"
+    },
     "shield": {
       "name": "shield",
       "variant": "contrast"
@@ -154,6 +182,10 @@
     },
     "star": {
       "name": "star",
+      "variant": "contrast"
+    },
+    "sun": {
+      "name": "sun",
       "variant": "contrast"
     },
     "user-default": {

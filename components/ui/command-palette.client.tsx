@@ -9,42 +9,55 @@ import {
   type ComponentType,
   type KeyboardEvent,
 } from "react";
-import {
-  Home,
-  User,
-  BriefcaseBusiness,
-  Award,
-  Wrench,
-  FolderGit2,
-  Mail,
-  FileDown,
-  MessageCircle,
-  Search,
-  CornerDownLeft,
-  ArrowUp,
-  ArrowDown,
-  Copy,
-  Check,
-  X,
-} from "lucide-react";
+import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 
-import { GithubIcon, LinkedinIcon } from "@/components/ui/brand-icons";
-import { cn } from "@/lib/utils";
+import {
+  ArrowDownStrokeIcon,
+  ArrowRightStrokeIcon,
+  ArrowUpStrokeIcon,
+  AwardMedalContrastIcon,
+  BriefcaseJobContrastIcon,
+  ChatIcon,
+  CheckTickCircleSolidIcon,
+  CodeDuoStrokeIcon,
+  CopyDuoStrokeIcon,
+  DownloadBarDownDuoStrokeIcon,
+  EnvelopeIcon,
+  ExternalLinkSquareDuoStrokeIcon,
+  GithubSolidIcon,
+  GlobeIcon,
+  HomeIcon,
+  LinkedinSolidIcon,
+  MapIcon,
+  MultipleCrossCancelStrokeIcon,
+  RocketShipDuoSolidIcon,
+  SearchIcon,
+  SparkleAi01ContrastIcon,
+  UserIcon,
+} from "@/components/icons/pika";
 import { navbarConfig } from "@/content/navigation";
 import { contactData, resumeHref } from "@/content/profile";
+import { cn } from "@/lib/utils";
+
+type PaletteGroup =
+  | "Navigate"
+  | "Live Platforms"
+  | "Quick Actions"
+  | "Connect";
 
 type PaletteItem = {
   id: string;
   label: string;
   hint?: string;
-  group: "Navigate" | "Quick Actions" | "Connect";
+  group: PaletteGroup;
   href?: string;
   action?: "copy-email";
   external?: boolean;
   download?: boolean;
   icon: ComponentType<{ className?: string }>;
+  iconColor?: string;
   keywords?: string[];
 };
 
@@ -55,7 +68,8 @@ const ALL_ITEMS: PaletteItem[] = [
     hint: "Overview & availability",
     group: "Navigate",
     href: "#home",
-    icon: Home,
+    icon: HomeIcon,
+    iconColor: "text-cyan-500 dark:text-cyan-400",
     keywords: ["top", "hero", "start", "intro"],
   },
   {
@@ -64,7 +78,8 @@ const ALL_ITEMS: PaletteItem[] = [
     hint: "Riverhead Software & Recon Aesthetics",
     group: "Navigate",
     href: "#experience",
-    icon: BriefcaseBusiness,
+    icon: BriefcaseJobContrastIcon,
+    iconColor: "text-emerald-500 dark:text-emerald-400",
     keywords: ["work", "job", "employment", "career", "riverhead", "recon"],
   },
   {
@@ -73,7 +88,8 @@ const ALL_ITEMS: PaletteItem[] = [
     hint: "Klakar, DiziVizi & Nikharta Roop live platforms",
     group: "Navigate",
     href: "#projects",
-    icon: FolderGit2,
+    icon: RocketShipDuoSolidIcon,
+    iconColor: "text-cyan-500 dark:text-cyan-400",
     keywords: [
       "work",
       "portfolio",
@@ -88,10 +104,11 @@ const ALL_ITEMS: PaletteItem[] = [
   {
     id: "nav-skills",
     label: "Engineering Stack & Skills",
-    hint: "Next.js, TypeScript, Zustand, shadcn/ui, RBAC",
+    hint: "Next.js, TypeScript, Zustand, Better Auth, Mapbox GL",
     group: "Navigate",
     href: "#skills",
-    icon: Wrench,
+    icon: CodeDuoStrokeIcon,
+    iconColor: "text-indigo-500 dark:text-indigo-400",
     keywords: ["tech", "stack", "tools", "zustand", "react", "nextjs"],
   },
   {
@@ -100,7 +117,8 @@ const ALL_ITEMS: PaletteItem[] = [
     hint: "Engineering background & B.Tech CSE",
     group: "Navigate",
     href: "#about",
-    icon: User,
+    icon: UserIcon,
+    iconColor: "text-purple-500 dark:text-purple-400",
     keywords: ["bio", "profile", "story", "education", "college"],
   },
   {
@@ -109,16 +127,18 @@ const ALL_ITEMS: PaletteItem[] = [
     hint: "Live repositories & language breakdown",
     group: "Navigate",
     href: "#github",
-    icon: GithubIcon,
+    icon: GithubSolidIcon,
+    iconColor: "text-foreground",
     keywords: ["code", "repos", "commits", "stats"],
   },
   {
     id: "nav-certifications",
     label: "Certifications",
-    hint: "HackerRank React, Anthropic AI & Ducat MERN",
+    hint: "Anthropic AI, HackerRank React & Ducat MERN",
     group: "Navigate",
     href: "#certifications",
-    icon: Award,
+    icon: AwardMedalContrastIcon,
+    iconColor: "text-amber-500 dark:text-amber-400",
     keywords: ["certs", "credentials", "hackerrank", "anthropic"],
   },
   {
@@ -127,8 +147,42 @@ const ALL_ITEMS: PaletteItem[] = [
     hint: "Direct email, LinkedIn & WhatsApp",
     group: "Navigate",
     href: "#contact",
-    icon: Mail,
+    icon: EnvelopeIcon,
+    iconColor: "text-cyan-500 dark:text-cyan-400",
     keywords: ["email", "whatsapp", "hire", "reach"],
+  },
+  {
+    id: "live-klakar",
+    label: "Open Klakar",
+    hint: "klakar.com · Creator Network across 42+ countries",
+    group: "Live Platforms",
+    href: "https://klakar.com/",
+    external: true,
+    icon: GlobeIcon,
+    iconColor: "text-cyan-500 dark:text-cyan-400",
+    keywords: ["klakar", "live", "creator", "artist"],
+  },
+  {
+    id: "live-dizivizi",
+    label: "Open DiziVizi",
+    hint: "dizivizi.com · 3D Mapbox Atlas with 1.1M+ videos",
+    group: "Live Platforms",
+    href: "https://dizivizi.com/",
+    external: true,
+    icon: MapIcon,
+    iconColor: "text-sky-500 dark:text-sky-400",
+    keywords: ["dizivizi", "map", "mapbox", "video"],
+  },
+  {
+    id: "live-nikharta",
+    label: "Open Nikharta Roop",
+    hint: "nikhartaroop.com · Full-Stack Salon Booking & Payments",
+    group: "Live Platforms",
+    href: "https://nikhartaroop.com/",
+    external: true,
+    icon: SparkleAi01ContrastIcon,
+    iconColor: "text-purple-500 dark:text-purple-400",
+    keywords: ["nikharta", "roop", "salon", "better auth", "payments"],
   },
   {
     id: "quick-copy-email",
@@ -136,17 +190,19 @@ const ALL_ITEMS: PaletteItem[] = [
     hint: contactData.email,
     group: "Quick Actions",
     action: "copy-email",
-    icon: Copy,
+    icon: CopyDuoStrokeIcon,
+    iconColor: "text-indigo-500 dark:text-indigo-400",
     keywords: ["copy", "email", "clipboard", "gmail"],
   },
   {
     id: "quick-resume",
     label: "Download Resume",
-    hint: "PDF · Updated for 2027",
+    hint: "PDF · Updated Software Engineer Resume",
     group: "Quick Actions",
     href: resumeHref,
     download: true,
-    icon: FileDown,
+    icon: DownloadBarDownDuoStrokeIcon,
+    iconColor: "text-cyan-500 dark:text-cyan-400",
     keywords: ["cv", "pdf", "download", "resume"],
   },
   {
@@ -156,7 +212,8 @@ const ALL_ITEMS: PaletteItem[] = [
     group: "Quick Actions",
     href: contactData.github,
     external: true,
-    icon: GithubIcon,
+    icon: GithubSolidIcon,
+    iconColor: "text-foreground",
     keywords: ["repos", "code", "external"],
   },
   {
@@ -166,7 +223,8 @@ const ALL_ITEMS: PaletteItem[] = [
     group: "Quick Actions",
     href: contactData.linkedin,
     external: true,
-    icon: LinkedinIcon,
+    icon: LinkedinSolidIcon,
+    iconColor: "text-[#0A66C2] dark:text-sky-400",
     keywords: ["professional", "network", "linkedin"],
   },
   {
@@ -177,7 +235,8 @@ const ALL_ITEMS: PaletteItem[] = [
     href: `mailto:${contactData.email}?subject=${encodeURIComponent(
       "Software Engineer Opportunity — from your portfolio",
     )}`,
-    icon: Mail,
+    icon: EnvelopeIcon,
+    iconColor: "text-cyan-500 dark:text-cyan-400",
     keywords: ["contact", "send", "message"],
   },
   ...(contactData.whatsapp
@@ -194,15 +253,17 @@ const ALL_ITEMS: PaletteItem[] = [
             "Hi Ishwar, I saw your portfolio and would like to discuss a full-time Software Engineer opportunity.",
           )}`,
           external: true,
-          icon: MessageCircle,
-          keywords: ["chat", "message", "fast"],
+          icon: ChatIcon,
+          iconColor: "text-emerald-500 dark:text-emerald-400",
+          keywords: ["chat", "message", "fast", "whatsapp"],
         } satisfies PaletteItem,
       ]
     : []),
 ];
 
-const GROUP_ORDER: PaletteItem["group"][] = [
+const GROUP_ORDER: PaletteGroup[] = [
   "Navigate",
+  "Live Platforms",
   "Quick Actions",
   "Connect",
 ];
@@ -292,33 +353,36 @@ export default function CommandPalette() {
     activeEl?.scrollIntoView({ block: "nearest" });
   }, [safeActiveIndex, open]);
 
-  const handleSelect = useCallback((item: PaletteItem) => {
-    if (item.action === "copy-email") {
-      void navigator.clipboard.writeText(contactData.email).then(() => {
-        setCopiedId(item.id);
-        window.setTimeout(() => {
-          setCopiedId(null);
-          setOpen(false);
-        }, 700);
-      });
-      return;
-    }
-
-    if (!item.href) return;
-
-    const isHash = item.href.startsWith("#");
-    if (isHash) {
-      const ok = scrollToSection(item.href);
-      if (!ok) {
-        router.push(`/${item.href}`);
+  const handleSelect = useCallback(
+    (item: PaletteItem) => {
+      if (item.action === "copy-email") {
+        void navigator.clipboard.writeText(contactData.email).then(() => {
+          setCopiedId(item.id);
+          window.setTimeout(() => {
+            setCopiedId(null);
+            setOpen(false);
+          }, 700);
+        });
+        return;
       }
-    } else if (item.download || item.href.startsWith("mailto:")) {
-      window.open(item.href, "_self");
-    } else {
-      window.open(item.href, "_blank", "noreferrer noopener");
-    }
-    setOpen(false);
-  }, [router]);
+
+      if (!item.href) return;
+
+      const isHash = item.href.startsWith("#");
+      if (isHash) {
+        const ok = scrollToSection(item.href);
+        if (!ok) {
+          router.push(`/${item.href}`);
+        }
+      } else if (item.download || item.href.startsWith("mailto:")) {
+        window.open(item.href, "_self");
+      } else {
+        window.open(item.href, "_blank", "noreferrer noopener");
+      }
+      setOpen(false);
+    },
+    [router],
+  );
 
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "ArrowDown") {
@@ -337,7 +401,7 @@ export default function CommandPalette() {
   };
 
   const grouped = useMemo(() => {
-    const map = new Map<PaletteItem["group"], PaletteItem[]>();
+    const map = new Map<PaletteGroup, PaletteItem[]>();
     for (const item of filteredItems) {
       const arr = map.get(item.group) ?? [];
       arr.push(item);
@@ -365,186 +429,209 @@ export default function CommandPalette() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        aria-label="Open command palette"
-        className="inline-flex h-8 items-center gap-2 rounded-full border border-border/75 bg-card/75 px-3 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+        aria-label="Open command palette (Command K)"
+        className="group/cmd inline-flex h-9 items-center gap-2 rounded-full border border-foreground/15 bg-card/85 px-3 text-xs font-medium text-muted-foreground shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)] transition-all duration-200 hover:-translate-y-px hover:border-cyan-400/55 hover:bg-cyan-500/[0.07] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:outline-none dark:border-white/16"
       >
-        <Search className="size-3.5" />
+        <SearchIcon className="size-3.5 text-cyan-500 transition-transform duration-200 group-hover/cmd:scale-105 dark:text-cyan-400" />
         <span className="hidden sm:inline">Search</span>
-        <kbd className="hidden rounded border border-border/70 bg-background px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground sm:inline">
+        <kbd className="hidden rounded-full border border-foreground/12 bg-background/85 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-muted-foreground sm:inline dark:border-white/14">
           ⌘K
         </kbd>
       </button>
 
-      <AnimatePresence>
-        {open ? (
-          <motion.div
-            className="fixed inset-0 z-[80] flex items-start justify-center p-4 pt-[14vh] sm:pt-[16vh]"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: shouldReduceMotion ? 0 : 0.16 }}
-          >
-            <div
-              className="absolute inset-0 bg-slate-950/55 backdrop-blur-xs"
-              onClick={() => setOpen(false)}
-              aria-hidden
-            />
-            <motion.div
-              role="dialog"
-              aria-modal="true"
-              aria-label="Command palette"
-              className="relative z-10 w-full max-w-xl overflow-hidden rounded-2xl border border-border bg-card shadow-2xl"
-              initial={
-                shouldReduceMotion
-                  ? undefined
-                  : { opacity: 0, scale: 0.98, y: -6 }
-              }
-              animate={
-                shouldReduceMotion ? undefined : { opacity: 1, scale: 1, y: 0 }
-              }
-              exit={
-                shouldReduceMotion
-                  ? undefined
-                  : { opacity: 0, scale: 0.98, y: -6 }
-              }
-              transition={{ duration: 0.16, ease: "easeOut" }}
-            >
-              <div className="flex items-center gap-2.5 border-b border-border/75 px-4">
-                <Search className="size-4 text-muted-foreground" />
-                <input
-                  ref={inputRef}
-                  type="text"
-                  value={query}
-                  onChange={(e) => {
-                    setQuery(e.target.value);
-                    setActiveIndex(0);
-                  }}
-                  onKeyDown={handleKeyDown}
-                  placeholder="Jump to section, copy email, download resume..."
-                  className="h-12 flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground/70"
-                  aria-label="Search command palette"
-                  autoComplete="off"
-                  spellCheck={false}
-                />
-                <button
-                  type="button"
-                  onClick={() => setOpen(false)}
-                  className="inline-flex size-7 items-center justify-center rounded-md border border-border/70 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-                  aria-label="Close command palette"
+      {typeof document !== "undefined"
+        ? createPortal(
+            <AnimatePresence>
+              {open ? (
+                <motion.div
+                  className="fixed inset-0 z-[100] flex items-start justify-center p-4 pt-[12vh] sm:pt-[14vh]"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: shouldReduceMotion ? 0 : 0.16 }}
                 >
-                  <X className="size-3.5" />
-                </button>
-              </div>
+                  <div
+                    className="absolute inset-0 bg-slate-950/65 backdrop-blur-xs"
+                    onClick={() => setOpen(false)}
+                    aria-hidden="true"
+                  />
 
-              <div
-                ref={listRef}
-                className="max-h-[55vh] overflow-y-auto p-2"
-                role="listbox"
-                aria-label="Available actions"
-              >
-                {grouped.length === 0 ? (
-                  <div className="px-4 py-8 text-center">
-                    <p className="text-sm font-medium text-foreground">
-                      No results found
-                    </p>
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      Try &quot;klakar&quot;, &quot;dizivizi&quot;, &quot;resume&quot;, or &quot;copy email&quot;.
-                    </p>
-                  </div>
-                ) : (
-                  grouped.map(({ group, items }) => (
-                    <div key={group} className="mb-1.5 last:mb-0">
-                      <p className="px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-                        {group}
-                      </p>
-                      {items.map((item) => {
-                        const isCopied = copiedId === item.id;
-                        const Icon = isCopied ? Check : item.icon;
-                        const idx = flatIndexMap.get(item.id) ?? 0;
-                        const active = idx === safeActiveIndex;
-                        return (
-                          <button
-                            key={item.id}
-                            type="button"
-                            data-cmd-item-index={idx}
-                            onMouseEnter={() => setActiveIndex(idx)}
-                            onClick={() => handleSelect(item)}
-                            role="option"
-                            aria-selected={active}
-                            className={cn(
-                              "flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2 text-left transition-colors",
-                              active
-                                ? "bg-muted text-foreground"
-                                : "text-foreground/85 hover:bg-muted/60",
-                            )}
-                          >
-                            <div className="flex min-w-0 items-center gap-3">
-                              <span
-                                className={cn(
-                                  "inline-flex size-8 items-center justify-center rounded-lg border transition-colors",
-                                  isCopied
-                                    ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-500"
-                                    : active
-                                      ? "border-border bg-background text-foreground"
-                                      : "border-border/60 bg-background/60 text-muted-foreground",
-                                )}
-                              >
-                                <Icon className="size-4" />
-                              </span>
-                              <div className="min-w-0">
-                                <p className="truncate text-sm font-medium">
-                                  {isCopied
-                                    ? "Copied email to clipboard!"
-                                    : item.label}
-                                </p>
-                                {item.hint ? (
-                                  <p className="truncate text-[11px] text-muted-foreground">
-                                    {item.hint}
-                                  </p>
-                                ) : null}
-                              </div>
-                            </div>
-                            {active ? (
-                              <CornerDownLeft className="size-3.5 shrink-0 text-muted-foreground" />
-                            ) : null}
-                          </button>
-                        );
-                      })}
+                  <motion.div
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label="Command palette"
+                    className="relative z-10 w-full max-w-xl overflow-hidden rounded-3xl border border-foreground/16 bg-card/96 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.14),0_32px_90px_-24px_rgba(0,0,0,0.78)] backdrop-blur-xl dark:border-white/18"
+                    initial={
+                      shouldReduceMotion
+                        ? undefined
+                        : { opacity: 0, scale: 0.98, y: -6 }
+                    }
+                    animate={
+                      shouldReduceMotion
+                        ? undefined
+                        : { opacity: 1, scale: 1, y: 0 }
+                    }
+                    exit={
+                      shouldReduceMotion
+                        ? undefined
+                        : { opacity: 0, scale: 0.98, y: -6 }
+                    }
+                    transition={{ duration: 0.16, ease: "easeOut" }}
+                  >
+                    {/* Top Search Input Bar */}
+                    <div className="flex items-center gap-2.5 border-b border-border/75 px-4">
+                      <SearchIcon className="size-4 shrink-0 text-cyan-500 dark:text-cyan-400" />
+                      <input
+                        ref={inputRef}
+                        type="text"
+                        value={query}
+                        onChange={(e) => {
+                          setQuery(e.target.value);
+                          setActiveIndex(0);
+                        }}
+                        onKeyDown={handleKeyDown}
+                        placeholder="Jump to section, open live platforms, copy email..."
+                        className="h-12 flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground/70"
+                        aria-label="Search command palette"
+                        autoComplete="off"
+                        spellCheck={false}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setOpen(false)}
+                        className="inline-flex size-7 items-center justify-center rounded-full border border-foreground/14 bg-background/80 text-muted-foreground transition-colors hover:border-rose-400/50 hover:bg-rose-500/12 hover:text-foreground dark:border-white/15"
+                        aria-label="Close command palette"
+                      >
+                        <MultipleCrossCancelStrokeIcon className="size-3.5" />
+                      </button>
                     </div>
-                  ))
-                )}
-              </div>
 
-              <div className="flex items-center justify-between gap-3 border-t border-border/75 px-4 py-2.5 text-[10px] text-muted-foreground">
-                <div className="flex items-center gap-3">
-                  <span className="inline-flex items-center gap-1">
-                    <kbd className="inline-flex size-5 items-center justify-center rounded border border-border/70 bg-background">
-                      <ArrowUp className="size-3" />
-                    </kbd>
-                    <kbd className="inline-flex size-5 items-center justify-center rounded border border-border/70 bg-background">
-                      <ArrowDown className="size-3" />
-                    </kbd>
-                    navigate
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <kbd className="inline-flex h-5 items-center justify-center rounded border border-border/70 bg-background px-1.5 text-[10px] font-medium">
-                      ↵
-                    </kbd>
-                    select
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <kbd className="inline-flex h-5 items-center justify-center rounded border border-border/70 bg-background px-1.5 text-[10px] font-medium">
-                      esc
-                    </kbd>
-                    close
-                  </span>
-                </div>
-                <span className="hidden sm:inline">{navbarConfig.brand.name}</span>
-              </div>
-            </motion.div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+                    {/* Grouped Results List */}
+                    <div
+                      ref={listRef}
+                      className="max-h-[56vh] overflow-y-auto p-2"
+                      role="listbox"
+                      aria-label="Available actions"
+                    >
+                      {grouped.length === 0 ? (
+                        <div className="px-4 py-8 text-center">
+                          <p className="text-sm font-semibold text-foreground">
+                            No matching commands
+                          </p>
+                          <p className="mt-1 text-xs text-muted-foreground">
+                            Try &quot;klakar&quot;, &quot;dizivizi&quot;, &quot;nikharta&quot;, &quot;resume&quot;, or &quot;email&quot;.
+                          </p>
+                        </div>
+                      ) : (
+                        grouped.map(({ group, items }) => (
+                          <div key={group} className="mb-2 last:mb-0">
+                            <p className="px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                              {group}
+                            </p>
+                            {items.map((item) => {
+                              const isCopied = copiedId === item.id;
+                              const Icon = isCopied
+                                ? CheckTickCircleSolidIcon
+                                : item.icon;
+                              const idx = flatIndexMap.get(item.id) ?? 0;
+                              const active = idx === safeActiveIndex;
+
+                              return (
+                                <button
+                                  key={item.id}
+                                  type="button"
+                                  data-cmd-item-index={idx}
+                                  onMouseEnter={() => setActiveIndex(idx)}
+                                  onClick={() => handleSelect(item)}
+                                  role="option"
+                                  aria-selected={active}
+                                  className={cn(
+                                    "flex w-full items-center justify-between gap-3 rounded-2xl border px-3 py-2 text-left transition-all duration-150",
+                                    active
+                                      ? "border-cyan-500/35 bg-cyan-500/10 text-foreground shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)] dark:border-cyan-400/35 dark:bg-cyan-400/10"
+                                      : "border-transparent text-foreground/88 hover:bg-muted/50",
+                                  )}
+                                >
+                                  <div className="flex min-w-0 items-center gap-3">
+                                    <span
+                                      className={cn(
+                                        "inline-flex size-9 shrink-0 items-center justify-center rounded-xl border transition-colors",
+                                        isCopied
+                                          ? "border-emerald-500/35 bg-emerald-500/12 text-emerald-500"
+                                          : active
+                                            ? "border-cyan-400/40 bg-background/95 shadow-xs"
+                                            : "border-foreground/12 bg-background/70 dark:border-white/14",
+                                        !isCopied && item.iconColor,
+                                      )}
+                                    >
+                                      <Icon className="size-4" />
+                                    </span>
+
+                                    <div className="min-w-0">
+                                      <p className="truncate text-sm font-semibold">
+                                        {isCopied
+                                          ? "Copied email to clipboard!"
+                                          : item.label}
+                                      </p>
+                                      {item.hint ? (
+                                        <p className="truncate text-[11px] text-muted-foreground">
+                                          {item.hint}
+                                        </p>
+                                      ) : null}
+                                    </div>
+                                  </div>
+
+                                  {active ? (
+                                    item.external ? (
+                                      <ExternalLinkSquareDuoStrokeIcon className="size-3.5 shrink-0 text-cyan-500 dark:text-cyan-400" />
+                                    ) : (
+                                      <ArrowRightStrokeIcon className="size-3.5 shrink-0 text-cyan-500 dark:text-cyan-400" />
+                                    )
+                                  ) : null}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        ))
+                      )}
+                    </div>
+
+                    {/* Footer Keyboard Hints */}
+                    <div className="flex items-center justify-between gap-3 border-t border-border/75 bg-background/50 px-4 py-2.5 text-[10px] text-muted-foreground">
+                      <div className="flex items-center gap-3">
+                        <span className="inline-flex items-center gap-1">
+                          <kbd className="inline-flex size-5 items-center justify-center rounded-md border border-foreground/14 bg-background dark:border-white/15">
+                            <ArrowUpStrokeIcon className="size-3" />
+                          </kbd>
+                          <kbd className="inline-flex size-5 items-center justify-center rounded-md border border-foreground/14 bg-background dark:border-white/15">
+                            <ArrowDownStrokeIcon className="size-3" />
+                          </kbd>
+                          <span>navigate</span>
+                        </span>
+                        <span className="inline-flex items-center gap-1">
+                          <kbd className="inline-flex h-5 items-center justify-center rounded-md border border-foreground/14 bg-background px-1.5 font-mono text-[10px] font-semibold dark:border-white/15">
+                            ↵
+                          </kbd>
+                          <span>select</span>
+                        </span>
+                        <span className="inline-flex items-center gap-1">
+                          <kbd className="inline-flex h-5 items-center justify-center rounded-md border border-foreground/14 bg-background px-1.5 font-mono text-[10px] font-semibold dark:border-white/15">
+                            esc
+                          </kbd>
+                          <span>close</span>
+                        </span>
+                      </div>
+                      <span className="hidden font-mono text-[10px] font-medium sm:inline">
+                        {navbarConfig.brand.name}
+                      </span>
+                    </div>
+                  </motion.div>
+                </motion.div>
+              ) : null}
+            </AnimatePresence>,
+            document.body,
+          )
+        : null}
     </>
   );
 }
