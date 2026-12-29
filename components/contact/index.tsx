@@ -1,7 +1,5 @@
 import {
   ArrowUpRight,
-  Github,
-  Linkedin,
   Mail,
   MessageCircle,
   Phone,
@@ -12,6 +10,7 @@ import {
 
 import { AnimatedShinyText } from "@/components/ui/animated-shiny-text";
 import { BlurFade } from "@/components/ui/blur-fade";
+import { GithubIcon, LinkedinIcon } from "@/components/ui/brand-icons";
 import ModernGlowCard from "@/components/ui/modern-glow-card.client";
 import SectionBackground from "@/components/ui/section-background.client";
 import { ShimmerButton } from "@/components/ui/shimmer-button";
@@ -68,7 +67,7 @@ export default function ContactSection({ contact }: ContactSectionProps) {
       label: "LinkedIn",
       value: "ishwarsahani",
       href: contact.linkedin,
-      icon: Linkedin,
+      icon: LinkedinIcon,
       external: true,
       accent: "text-sky-600",
     },
@@ -76,7 +75,7 @@ export default function ContactSection({ contact }: ContactSectionProps) {
       label: "GitHub",
       value: "Ishwar8264",
       href: contact.github,
-      icon: Github,
+      icon: GithubIcon,
       external: true,
       accent: "text-emerald-500",
     },
@@ -157,7 +156,7 @@ export default function ContactSection({ contact }: ContactSectionProps) {
                   shimmerColor="#cbd5e1"
                 >
                   <span className="inline-flex items-center gap-2">
-                    <Linkedin className="size-3.5" />
+                    <LinkedinIcon className="size-3.5" />
                     LinkedIn
                   </span>
                 </ShimmerButton>
@@ -172,7 +171,7 @@ export default function ContactSection({ contact }: ContactSectionProps) {
                   shimmerColor="#94a3b8"
                 >
                   <span className="inline-flex items-center gap-2">
-                    <Github className="size-3.5" />
+                    <GithubIcon className="size-3.5" />
                     GitHub
                   </span>
                 </ShimmerButton>

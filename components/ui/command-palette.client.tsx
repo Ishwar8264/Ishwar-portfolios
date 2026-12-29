@@ -6,6 +6,7 @@ import {
   useMemo,
   useRef,
   useState,
+  type ComponentType,
   type KeyboardEvent,
 } from "react";
 import {
@@ -15,7 +16,6 @@ import {
   Award,
   Wrench,
   FolderGit2,
-  Github,
   Mail,
   FileDown,
   MessageCircle,
@@ -26,6 +26,8 @@ import {
   X,
 } from "lucide-react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+
+import { GithubIcon } from "@/components/ui/brand-icons";
 
 import { cn } from "@/lib/utils";
 import { navbarConfig } from "@/content/navigation";
@@ -39,7 +41,7 @@ type PaletteItem = {
   href: string;
   external?: boolean;
   download?: boolean;
-  icon: typeof Home;
+  icon: ComponentType<{ className?: string }>;
   keywords?: string[];
 };
 
@@ -104,7 +106,7 @@ const ALL_ITEMS: PaletteItem[] = [
     hint: "Live coding stats & repos",
     group: "Navigate",
     href: "#github",
-    icon: Github,
+    icon: GithubIcon,
     keywords: ["code", "repos", "commits", "stats"],
   },
   {
@@ -133,7 +135,7 @@ const ALL_ITEMS: PaletteItem[] = [
     group: "Quick Links",
     href: contactData.github,
     external: true,
-    icon: Github,
+    icon: GithubIcon,
     keywords: ["repos", "code", "external"],
   },
   {

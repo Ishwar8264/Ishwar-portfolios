@@ -351,21 +351,8 @@ export default function GithubStatsClient({
   const [state, setState] = useState<FetchState>({ status: "loading" });
   const [isRefreshing, setIsRefreshing] = useState(false);
 
-  const loadData = async (opts: { forceRefresh: boolean }) => {
-    if (!opts.forceRefresh) {
-      const cached = readCache();
-      if (cached && Date.now() - cached.fetchedAt < CACHE_TTL_MS) {
-        setState({ status: "ready", data: cached });
-        return;
-      }
-      if (cached) {
-        // Show stale data immediately, refresh in background.
-        setState({ status: "ready", data: cached });
-      }
-    } else {
-      setIsRefreshing(true);
-    }
-
+  const handleRefresh = async () => {
+    setIsRefreshing(true);
     try {
       const fresh = await fetchGithubData(username);
       writeCache(fresh);
@@ -373,20 +360,46 @@ export default function GithubStatsClient({
     } catch (err) {
       const message =
         err instanceof Error ? err.message : "Failed to load GitHub data.";
-      const cached = readCache();
-      if (cached && !opts.forceRefresh) {
-        setState({ status: "ready", data: cached });
-      } else {
-        setState({ status: "error", message });
-      }
+      setState({ status: "error", message });
     } finally {
       setIsRefreshing(false);
     }
   };
 
   useEffect(() => {
-    void loadData({ forceRefresh: false });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    let cancelled = false;
+
+    const init = async () => {
+      await Promise.resolve();
+      if (cancelled) return;
+
+      const cached = readCache();
+      if (cached) {
+        setState({ status: "ready", data: cached });
+        if (Date.now() - cached.fetchedAt < CACHE_TTL_MS) {
+          return;
+        }
+      }
+
+      try {
+        const fresh = await fetchGithubData(username);
+        if (cancelled) return;
+        writeCache(fresh);
+        setState({ status: "ready", data: fresh });
+      } catch (err) {
+        if (cancelled) return;
+        const message =
+          err instanceof Error ? err.message : "Failed to load GitHub data.";
+        if (!cached) {
+          setState({ status: "error", message });
+        }
+      }
+    };
+
+    void init();
+    return () => {
+      cancelled = true;
+    };
   }, [username]);
 
   const aggregated = useMemo(() => {
@@ -502,7 +515,7 @@ export default function GithubStatsClient({
           </div>
           <button
             type="button"
-            onClick={() => void loadData({ forceRefresh: true })}
+            onClick={() => void handleRefresh()}
             disabled={isRefreshing}
             className="inline-flex h-8 items-center gap-1.5 rounded-full border border-border/70 bg-background/72 px-3 text-[11px] font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-60"
             aria-label="Refresh GitHub stats"
@@ -566,7 +579,7 @@ export default function GithubStatsClient({
               </p>
               <button
                 type="button"
-                onClick={() => void loadData({ forceRefresh: true })}
+                onClick={() => void handleRefresh()}
                 className="mt-3 inline-flex h-8 items-center gap-1.5 rounded-full border border-border/70 bg-background/72 px-3 text-[11px] font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
               >
                 <RefreshCw className="size-3" />

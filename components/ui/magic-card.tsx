@@ -1,6 +1,12 @@
 "use client"
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useSyncExternalStore,
+} from "react"
 import {
   motion,
   useMotionTemplate,
@@ -51,6 +57,18 @@ interface MagicCardOrbProps extends MagicCardBaseProps {
 type MagicCardProps = MagicCardGradientProps | MagicCardOrbProps
 type ResetReason = "enter" | "leave" | "global" | "init"
 
+const emptySubscribe = () => () => {}
+
+function subscribeHoverMedia(onStoreChange: () => void) {
+  const mediaQuery = window.matchMedia("(hover: hover) and (pointer: fine)")
+  mediaQuery.addEventListener("change", onStoreChange)
+  return () => mediaQuery.removeEventListener("change", onStoreChange)
+}
+
+function getHoverMediaSnapshot() {
+  return window.matchMedia("(hover: hover) and (pointer: fine)").matches
+}
+
 function isOrbMode(props: MagicCardProps): props is MagicCardOrbProps {
   return props.mode === "orb"
 }
@@ -75,23 +93,16 @@ export function MagicCard(props: MagicCardProps) {
   const glowOpacity = isOrbMode(props) ? (props.glowOpacity ?? 0.9) : 0.9
   const shouldReduceMotion = useReducedMotion()
   const { theme, systemTheme } = useTheme()
-  const [mounted, setMounted] = useState(false)
-  const [canHover, setCanHover] = useState(false)
-
-  useEffect(() => setMounted(true), [])
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(hover: hover) and (pointer: fine)")
-    const syncCanHover = () => {
-      setCanHover(mediaQuery.matches)
-    }
-
-    syncCanHover()
-    mediaQuery.addEventListener("change", syncCanHover)
-    return () => {
-      mediaQuery.removeEventListener("change", syncCanHover)
-    }
-  }, [])
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  )
+  const canHover = useSyncExternalStore(
+    subscribeHoverMedia,
+    getHoverMediaSnapshot,
+    () => false
+  )
 
   const canUsePointerEffects = canHover && !shouldReduceMotion
 
